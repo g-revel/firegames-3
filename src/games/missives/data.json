@@ -1,0 +1,19 @@
+{
+  "people": [
+    { "id": "p1", "team": "Fremen", "name": "Alexis", "info": "J'ai 6 lettres dans mon prénom" },
+    { "id": "p2", "team": "Atreides", "name": "Anaïs", "info": "J'ai un tréma dans mon prénom" },
+    { "id": "p3", "team": "Bene Gesserit", "name": "Antoine", "info": "J'ai gagné la 1000e partie dans le BG Stats du Guigz" },
+    { "id": "p4", "team": "Empire", "name": "Erwan", "info": "Je n'habite pas à Rennes" },
+    { "id": "p5", "team": "Empire", "name": "Estelle", "info": "J'étais à l'anniv du Guigz le 19 Septembre 2020" },
+    { "id": "p6", "team": "Fremen", "name": "Flo", "info": "J'ai vu Emma un seul jour cette année" },
+    { "id": "p7", "team": "Bene Gesserit", "name": "Laure", "info": "L'acteur.ice qui interprète mon personnage dans Dune est de nationalité française" },
+    { "id": "p8", "team": "Harkonnen", "name": "Lucas", "info": "Je suis né le 13 du mois" },
+    { "id": "p9", "team": "Fremen", "name": "Maïwenn", "info": "Je me suis inscrit à un semi-marathon cette année" },
+    { "id": "p10", "team": "Harkonnen", "name": "Maxime", "info": "J'ai assisté à Clash at the Castle 2022" },
+    { "id": "p11", "team": "Atreides", "name": "Navid", "info": "Personne d'autre ici n'a un prénom qui commence par la première lettre de mon prénom" },
+    { "id": "p12", "team": "Bene Gesserit", "name": "Perrine", "info": "J'ai déjà eu une voiture bleue" },
+    { "id": "p13", "team": "Harkonnen", "name": "Pims", "info": "J'ai commencé l'année avec des cheveux bien plus longs" },
+    { "id": "p14", "team": "Empire", "name": "Rebecca", "info": "Il y a déjà eu une finale de coupe du monde de football masculin le jour de mon anniversaire" },
+    { "id": "p15", "team": "Atreides", "name": "Robin", "info": "J'ai un espace dans mon nom de famille" }
+  ]
+}

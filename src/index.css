@@ -1,0 +1,63 @@
+:root {
+  --bg: #12131c; --panel: #1d1f2d; --line: #2e3147; --text: #eceef8; --muted: #9aa0c0;
+  --accent: #7c6cf0; --ok: #4cc38a; --bad: #f06868;
+  color-scheme: dark; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); min-height: 100dvh; }
+h1, h2, h3 { margin: .4em 0; }
+a { color: var(--accent); }
+.page { max-width: 900px; margin: 0 auto; padding: 16px; }
+.page.narrow { max-width: 480px; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.error { color: var(--bad); }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+button, input { font: inherit; }
+button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; cursor: pointer; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.primary, button.selected { background: var(--accent); border-color: var(--accent); }
+button.ghost { background: transparent; }
+button.small { padding: 4px 8px; font-size: .8rem; }
+button.wide { width: 100%; padding: 14px; margin-top: 12px; }
+input { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.code-input { text-align: center; font-size: 2rem; letter-spacing: .3em; text-transform: uppercase; width: 100%; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 12px 0; }
+.card h3 { margin-top: 0; }
+.admin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.room-code { font-size: 3rem; font-weight: 800; letter-spacing: .15em; }
+.check { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.team-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.chip { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+.qr { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.qr-box { background: #fff; padding: 6px; border-radius: 10px; line-height: 0; }
+.qr-url { font-size: .75rem; color: var(--muted); word-break: break-all; }
+.player-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.name-grid button { padding: 16px 8px; }
+.slots { display: flex; flex-direction: column; gap: 8px; }
+.slot { text-align: left; display: flex; flex-direction: column; gap: 4px; }
+.slot span { color: var(--muted); font-size: .9rem; }
+.slot.locked { opacity: .6; }
+.num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.num-grid button { padding: 14px 0; font-size: 1.1rem; }
+.question { font-size: 1.3rem; white-space: pre-line; }
+.big-number { font-size: 5rem; font-weight: 800; line-height: 1; margin: 16px 0; display: flex; flex-direction: column; align-items: center; }
+.big-number small { font-size: 1rem; font-weight: 400; color: var(--muted); }
+.big-number.dim { opacity: .6; }
+.host { min-height: 100dvh; padding: 3vw; }
+.host-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.host h1 { font-size: clamp(2rem, 4vw, 3.5rem); }
+.host .question { font-size: clamp(1.4rem, 3vw, 2.6rem); max-width: 1100px; }
+.lead { font-size: 1.4rem; max-width: 800px; color: var(--muted); }
+.guess-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.guess { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; display: flex; gap: 10px; align-items: center; opacity: .5; }
+.guess.done { opacity: 1; }
+.guess strong { font-size: 1.4rem; }
+.scoreboard { width: min(560px, 100%); margin-top: 16px; }
+.score-line { display: flex; justify-content: space-between; padding: 6px 12px; border-bottom: 1px solid var(--line); font-size: 1.2rem; }
+.pos { color: var(--ok); font-style: normal; } .neg { color: var(--bad); font-style: normal; }

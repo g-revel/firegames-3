@@ -1,0 +1,15 @@
+{
+  "questions": [
+    { "text": "Est-ce que tu penses que la machine à sirop sera finie pour le jour de l'anniversaire ?", "yes_count": 4 },
+    { "text": "Est-ce que Rennes est la meilleure ville de France ?", "yes_count": 8 },
+    { "text": "Est-ce que t'aimes la coriandre ?", "yes_count": 7 },
+    { "text": "Est-ce que François Civil est plus beau que Pedro Pascal ?", "yes_count": 16 },
+    { "text": "Est-ce que tu trouves ça marrant le 6 7 ?", "yes_count": 12 },
+    { "text": "Est-ce que t'aimes ton prénom ?", "yes_count": 16 },
+    { "text": "Est-ce que Disney c'est surcôté ?", "yes_count": 13 },
+    { "text": "Est-ce que pour 40 000 euros tu manges le piment le plus fort du monde tous les jours au petit déj pendant un an ?", "yes_count": 6 },
+    { "text": "Est-ce que tu préfères un monde sans pâtes plutôt qu'un monde sans alcool ?", "yes_count": 4 },
+    { "text": "Est-ce qu'avec 1 an d'entraînement avec les meilleurs du monde, tu peux marquer un pénalty contre Mike Maignan ?", "yes_count": 12 },
+    { "text": "Réponds \"\"oui\"\" si tu remplis au moins 2 conditions parmi cette liste :\n- Tu es gaucher\n- Tu es sagittaire\n- Tu ne portes jamais de lunettes\n- Tu mesures entre 1m72 et 1m75\n- Tu es né un mardi\n- Tu as au moins un tatouage\"", "yes_count": 12 }
+  ]
+}
