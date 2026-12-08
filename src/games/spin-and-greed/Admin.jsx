@@ -88,7 +88,8 @@ function Controls({ state, dispatch, reset }) {
             disabled={phase !== 'pick' || spinning || t.id in state.done}
             onClick={() => dispatch({ type: 'open', id: t.id })}
           >
-            {i + 1}. {t.name}
+            <b>{i + 1}</b>
+            <span>{t.name}</span>
           </button>
         ))}
       </div>

@@ -80,8 +80,17 @@
 .sg-admin-teams > div.active { border-color: var(--accent); }
 .sg-admin-teams img { align-self: center; width: 56px; height: 56px; object-fit: contain; }
 .sg-admin-teams input { width: 100%; padding: 6px 8px; }
-.sg-admin-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
-.sg-admin-grid button { padding: 16px 4px; }
+/* minmax(0, …) : les colonnes restent égales même avec des mots longs (téléphone). */
+.sg-admin-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 8px; margin: 12px 0; }
+.sg-admin-grid button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 0; padding: 8px 3px; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+.sg-admin-grid b { font-size: 1.1rem; }
+@media (max-width: 600px) {
+  .sg-admin-grid { gap: 5px; }
+  .sg-admin-grid span { font-size: .7rem; }
+  .sg-admin-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sg-admin-teams img { width: 40px; height: 40px; }
+}
 .sg-admin-grid button.gold { border: 3px solid #ffcc33; }
 button.sg-good { background: var(--ok); color: #08210f; }
 button.sg-bad { background: var(--bad); color: #2a0808; }
