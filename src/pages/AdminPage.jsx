@@ -32,7 +32,7 @@ export default function AdminPage() {
 
       <section className="card">
         <h3>Joueurs connectés ({connectedCount} / {PLAYER_IDS.length})</h3>
-        <TeamRoster roster={roster} players={players} ids={PLAYER_IDS} />
+        <TeamRoster players={players} />
         <label className="check">
           <input type="checkbox" checked={!!meta.rosterLocked} onChange={(e) => setMeta({ rosterLocked: e.target.checked })} />
           Verrouiller les arrivées (les nouveaux ne peuvent plus rejoindre)

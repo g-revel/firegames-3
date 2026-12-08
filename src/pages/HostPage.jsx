@@ -1,7 +1,7 @@
 import { useNode } from '../lib/hooks.js'
 import { ROOM, ROSTER as roster } from '../lib/room.js'
 import { getGame } from '../lib/games.js'
-import { JoinQR, PlayerChips } from '../components/Common.jsx'
+import { JoinQR, TeamRoster } from '../components/Common.jsx'
 
 export default function HostPage() {
   const [meta, metaLoaded] = useNode(`${ROOM}/meta`)
@@ -13,14 +13,15 @@ export default function HostPage() {
   const game = getGame(meta.currentGame)
   return (
     <main className="host">
+      {/* Toujours visible, quel que soit le jeu. */}
+      <div className="host-qr"><JoinQR size={160} /></div>
       {game ? (
         <game.Host roster={roster} players={players} />
       ) : (
         <div className="host-center">
           <h1>Firegames</h1>
           <p className="lead">Scannez le QR code pour rejoindre la partie</p>
-          <JoinQR size={240} />
-          <PlayerChips roster={roster} players={players} />
+          <TeamRoster players={players} />
         </div>
       )}
     </main>

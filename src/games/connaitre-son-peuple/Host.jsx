@@ -1,5 +1,5 @@
 import { useNode } from '../../lib/hooks.js'
-import { JoinQR, PlayerChips, TeamDot } from '../../components/Common.jsx'
+import { TeamRoster, TeamDot } from '../../components/Common.jsx'
 import { ROOM } from '../../lib/room.js'
 
 export default function CspHost({ roster, players }) {
@@ -18,8 +18,7 @@ export default function CspHost({ roster, players }) {
       <div className="host-center">
         <h1>Connaître son peuple</h1>
         <p className="lead">Combien de personnes ont répondu « oui » ? Devinez au plus juste !</p>
-        <JoinQR size={220} />
-        <PlayerChips roster={roster} players={players} />
+        <TeamRoster players={players} />
       </div>
     )
   }

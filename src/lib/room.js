@@ -62,4 +62,7 @@ export const teamColors = {
   Comète: '#f0a24a',
 }
 export const TEAMS = Object.keys(teamColors)
+// Ids des joueurs d'une équipe, triés par prénom.
+export const teamMembers = (team) =>
+  PLAYER_IDS.filter((id) => ROSTER[id].team === team).sort((a, b) => ROSTER[a].name.localeCompare(ROSTER[b].name))
 export const teamColor = (team) => teamColors[team] ?? '#9aa0c0'

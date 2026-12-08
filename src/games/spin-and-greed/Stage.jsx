@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import logo from './SpinAndGreed.png'
+import { ROSTER, TEAMS, teamMembers } from '../../lib/room.js'
 import { REINDEER } from './reindeer/index.js'
 import { jokerCount, pointsFor, SCORING } from './logic.js'
 import { rouletteSteps } from './roulette.js'
@@ -46,7 +47,10 @@ function Scores({ state }) {
       {state.teams.map((name, i) => (
         <div key={i} className={`sg-team ${i === state.turn && state.phase !== 'end' ? 'active' : ''}`}>
           <img src={REINDEER[i]} alt="" />
-          <span>{name}</span>
+          <span className="sg-team-name">
+            {name}
+            <small>{teamMembers(TEAMS[i]).map((id) => ROSTER[id].name).join(' · ')}</small>
+          </span>
           <strong>{state.scores[i]}</strong>
         </div>
       ))}

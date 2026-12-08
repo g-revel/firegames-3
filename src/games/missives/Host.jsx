@@ -1,6 +1,6 @@
 import { useNode } from '../../lib/hooks.js'
-import { JoinQR, PlayerChips, TeamDot } from '../../components/Common.jsx'
-import { ROOM, TEAMS, teamColor } from '../../lib/room.js'
+import { TeamRoster } from '../../components/Common.jsx'
+import { ROOM, TEAMS } from '../../lib/room.js'
 import { teamValidator } from './logic.js'
 import { ROUNDS, roundKey } from './rounds.js'
 
@@ -16,23 +16,15 @@ export default function MissivesHost({ roster, players }) {
       ) : (
         <p className="lead">Reliez chaque personne à son artiste ou groupe préféré, puis à son film préféré !</p>
       )}
-      {state?.phase === 'playing' ? (
-        <>
-          <div className="big-number">{done.length} / {TEAMS.length}<small>équipes ont validé</small></div>
-          <div className="guess-row">
-            {TEAMS.map((team) => (
-              <div key={team} className={`guess ${done.includes(team) ? 'done' : ''}`} style={{ borderColor: teamColor(team) }}>
-                <TeamDot team={team} />{team}<strong>{done.includes(team) ? '✓' : '…'}</strong>
-              </div>
-            ))}
-          </div>
-        </>
-      ) : (
-        <>
-          <JoinQR size={220} />
-          <PlayerChips roster={roster} players={players} />
-        </>
+      {state?.phase === 'playing' && (
+        <div className="big-number">{done.length} / {TEAMS.length}<small>équipes ont validé</small></div>
       )}
+      <TeamRoster
+        players={players}
+        footer={state?.phase === 'playing'
+          ? (team) => <p className="team-status">{done.includes(team) ? '✓ Réponse validée' : 'En cours…'}</p>
+          : undefined}
+      />
     </div>
   )
 }

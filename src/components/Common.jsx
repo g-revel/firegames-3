@@ -1,5 +1,5 @@
 import { QRCodeSVG } from 'qrcode.react'
-import { teamColor, TEAMS } from '../lib/room.js'
+import { teamColor, teamMembers, TEAMS, ROSTER } from '../lib/room.js'
 
 export function TeamDot({ team }) {
   if (!team) return null
@@ -18,43 +18,26 @@ export function JoinQR({ size = 160 }) {
   )
 }
 
-// Vue organisateur : tous les joueurs rangés par équipe, les absents estompés.
-export function TeamRoster({ roster, players, ids }) {
+// Les joueurs rangés par équipe, les absents estompés. `footer(team)` ajoute une ligne d'état.
+export function TeamRoster({ players, footer }) {
   return (
     <div className="team-boxes">
       {TEAMS.map((team) => {
-        const members = ids.filter((id) => roster[id].team === team).sort((a, b) => roster[a].name.localeCompare(roster[b].name))
+        const members = teamMembers(team)
         const online = members.filter((id) => players?.[id]?.connected).length
         return (
           <div key={team} className="team-box" style={{ '--team': teamColor(team) }}>
             <h4>{team} <small>{online} / {members.length}</small></h4>
             {members.map((id) => (
               <div key={id} className={`team-line ${players?.[id]?.connected ? '' : 'offline'}`}>
-                <span>{roster[id].name}</span>
+                <span>{ROSTER[id].name}</span>
                 <span>{players?.[id]?.connected ? '● connecté' : 'absent'}</span>
               </div>
             ))}
+            {footer?.(team)}
           </div>
         )
       })}
-    </div>
-  )
-}
-
-export function PlayerChips({ roster, players }) {
-  const list = Object.entries(players ?? {})
-    .filter(([, p]) => p.connected)
-    .map(([id]) => ({ id, ...roster[id] }))
-    .sort((a, b) => a.name.localeCompare(b.name))
-  return (
-    <div className="chips">
-      {list.length === 0 && <span className="muted">Personne n&apos;est connecté pour l&apos;instant</span>}
-      {list.map((p) => (
-        <span key={p.id} className="chip">
-          <TeamDot team={p.team} />
-          {p.name}
-        </span>
-      ))}
     </div>
   )
 }
