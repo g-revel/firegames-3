@@ -1,18 +1,17 @@
 import { useEffect, useState } from 'react'
 import { useNode } from '../lib/hooks.js'
-import { claimName, startPresence, storedPid, storePid, clearPid, ROOM } from '../lib/room.js'
+import { claimName, startPresence, storedPid, storePid, clearPid, ROOM, ROSTER as roster, PLAYER_IDS } from '../lib/room.js'
 import { getGame } from '../lib/games.js'
 import { TeamDot } from '../components/Common.jsx'
 
 export default function PlayerPage() {
   const [meta, metaLoaded] = useNode(`${ROOM}/meta`)
-  const [roster] = useNode(`${ROOM}/roster`)
   const [players] = useNode(`${ROOM}/players`)
-  const [pid, setPid] = useState(() => storedPid())
+  const [pid, setPid] = useState(() => (PLAYER_IDS.includes(storedPid()) ? storedPid() : null))
   const [error, setError] = useState(null)
   const [pending, setPending] = useState(null)
 
-  const exists = metaLoaded && meta && roster
+  const exists = metaLoaded && !!meta
 
   // Reconnexion automatique avec l'identité mémorisée + présence.
   useEffect(() => {
@@ -36,7 +35,7 @@ export default function PlayerPage() {
 
   if (!pid) {
     const taken = (id) => players?.[id]?.connected
-    const list = Object.entries(roster).sort(([, a], [, b]) => a.name.localeCompare(b.name))
+    const list = PLAYER_IDS.map((id) => [id, roster[id]]).sort(([, a], [, b]) => a.name.localeCompare(b.name))
     const confirm = async () => {
       const res = await claimName(pending)
       if (res.ok) { storePid(pending); setPid(pending); setError(null) }

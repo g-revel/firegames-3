@@ -7,6 +7,12 @@ describe('missives : données', () => {
     expect(new Set(PEOPLE.map((p) => p.name)).size).toBe(15)
     expect(JSON.stringify(PEOPLE)).not.toContain('@')
   })
+  it('14 joueurs répartis en 4 équipes, Guillaume R. ne joue pas', () => {
+    const sizes = {}
+    for (const p of PEOPLE.filter((p) => p.plays !== false)) sizes[p.team] = (sizes[p.team] ?? 0) + 1
+    expect(sizes).toEqual({ Rudolph: 3, Tornade: 3, Danseur: 4, Comète: 4 })
+    expect(PEOPLE.filter((p) => p.plays === false).map((p) => p.name)).toEqual(['Guillaume R.'])
+  })
   it('un titre distinct par personne et par manche, des images pour les films seulement', () => {
     for (const round of Object.keys(ROUNDS)) {
       const items = PEOPLE.map((p) => favorite(p.id, round))

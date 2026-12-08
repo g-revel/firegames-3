@@ -3,6 +3,7 @@
     {
       "id": "p1",
       "name": "Guillaume R.",
+      "plays": false,
       "music": {
         "title": "Shaka Ponk"
       },
@@ -14,6 +15,7 @@
     {
       "id": "p2",
       "name": "Jean-Marie",
+      "team": "Rudolph",
       "music": {
         "title": "Pink Floyd"
       },
@@ -25,6 +27,7 @@
     {
       "id": "p3",
       "name": "Guillaume Y.",
+      "team": "Tornade",
       "music": {
         "title": "Kyo"
       },
@@ -36,6 +39,7 @@
     {
       "id": "p4",
       "name": "Manon",
+      "team": "Comète",
       "music": {
         "title": "Massive Attack"
       },
@@ -47,6 +51,7 @@
     {
       "id": "p5",
       "name": "Florian",
+      "team": "Comète",
       "music": {
         "title": "Muse"
       },
@@ -58,6 +63,7 @@
     {
       "id": "p6",
       "name": "Clément",
+      "team": "Comète",
       "music": {
         "title": "Queen"
       },
@@ -69,6 +75,7 @@
     {
       "id": "p7",
       "name": "Loïc",
+      "team": "Rudolph",
       "music": {
         "title": "Georges Brassens"
       },
@@ -80,6 +87,7 @@
     {
       "id": "p8",
       "name": "Thibaut P.",
+      "team": "Danseur",
       "music": {
         "title": "Metallica"
       },
@@ -91,6 +99,7 @@
     {
       "id": "p9",
       "name": "Thibault L.",
+      "team": "Danseur",
       "music": {
         "title": "Carpenter Brut"
       },
@@ -102,6 +111,7 @@
     {
       "id": "p10",
       "name": "Thomas",
+      "team": "Danseur",
       "music": {
         "title": "Hocus Pocus"
       },
@@ -113,6 +123,7 @@
     {
       "id": "p11",
       "name": "Hafsa",
+      "team": "Tornade",
       "music": {
         "title": "Fleetwood Mac"
       },
@@ -124,6 +135,7 @@
     {
       "id": "p12",
       "name": "Émilie",
+      "team": "Danseur",
       "music": {
         "title": "Meryl"
       },
@@ -135,6 +147,7 @@
     {
       "id": "p13",
       "name": "Laurène",
+      "team": "Rudolph",
       "music": {
         "title": "Suzane"
       },
@@ -146,6 +159,7 @@
     {
       "id": "p14",
       "name": "Victor",
+      "team": "Tornade",
       "music": {
         "title": "Daft Punk"
       },
@@ -157,6 +171,7 @@
     {
       "id": "p15",
       "name": "Laurent",
+      "team": "Comète",
       "music": {
         "title": "John Butler"
       },

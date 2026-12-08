@@ -5,24 +5,25 @@ import missivesData from '../games/missives/data2.json'
 // Session unique : tout vit sous ce nœud.
 export const ROOM = 'rooms/main'
 
-// Roster par défaut : les personnes des Missives secrètes (même source que BijinTohyo).
-export function defaultRoster() {
-  return Object.fromEntries(
-    missivesData.people.map((p) => [p.id, { name: p.name }]),
-  )
-}
+// Liste des joueurs, lue directement dans les données : elle n'est pas copiée dans la base,
+// où elle resterait périmée après une modification du fichier.
+export const ROSTER = Object.fromEntries(
+  missivesData.people.map((p) => [p.id, { name: p.name, team: p.team, plays: p.plays !== false }]),
+)
+// Ceux qui peuvent se connecter : les autres restent dans les jeux, sans être proposés à l'arrivée.
+export const PLAYER_IDS = Object.keys(ROSTER).filter((id) => ROSTER[id].plays)
 
 const freshMeta = () => ({ createdAt: serverTimestamp(), currentGame: null, rosterLocked: false })
 
 // Crée la session au premier passage de l'organisateur.
 export async function ensureSession() {
   const snap = await get(ref(db, `${ROOM}/meta`))
-  if (!snap.exists()) await update(ref(db, ROOM), { meta: freshMeta(), roster: defaultRoster() })
+  if (!snap.exists()) await update(ref(db, ROOM), { meta: freshMeta() })
 }
 
-// Efface les parties et recharge le roster. Les joueurs connectés le restent.
+// Efface les parties. Les joueurs connectés le restent.
 export const resetSession = () =>
-  update(ref(db, ROOM), { meta: freshMeta(), roster: defaultRoster(), games: null })
+  update(ref(db, ROOM), { meta: freshMeta(), roster: null, games: null })
 
 // Réserve un nom du roster. Transaction : un nom pris par un joueur connecté est refusé,
 // celui d'un joueur déconnecté (ou du même appareil) est récupéré.
@@ -49,16 +50,15 @@ export function startPresence(pid) {
   })
 }
 
-const PID_KEY = 'fg3:pid'
+const PID_KEY = 'fg3:pid2'
 export const storedPid = () => localStorage.getItem(PID_KEY)
 export const storePid = (pid) => localStorage.setItem(PID_KEY, pid)
 export const clearPid = () => localStorage.removeItem(PID_KEY)
 
 export const teamColors = {
-  'Bene Gesserit': '#b58cf0',
-  Harkonnen: '#f0a24a',
-  Fremen: '#6fb0f2',
-  Empire: '#ffffff',
-  Atreides: '#f06868',
+  Rudolph: '#f06868',
+  Tornade: '#6fb0f2',
+  Danseur: '#4cc38a',
+  Comète: '#f0a24a',
 }
 export const teamColor = (team) => teamColors[team] ?? '#9aa0c0'

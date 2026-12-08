@@ -2,20 +2,19 @@ import { useEffect } from 'react'
 import { ref, update } from 'firebase/database'
 import { db } from '../firebase.js'
 import { useNode } from '../lib/hooks.js'
-import { ROOM, ensureSession, resetSession } from '../lib/room.js'
+import { ROOM, ROSTER as roster, PLAYER_IDS, ensureSession, resetSession } from '../lib/room.js'
 import { GAMES, getGame } from '../lib/games.js'
 import { JoinQR, PlayerChips } from '../components/Common.jsx'
 
 export default function AdminPage() {
   const [meta, metaLoaded] = useNode(`${ROOM}/meta`)
-  const [roster] = useNode(`${ROOM}/roster`)
   const [players] = useNode(`${ROOM}/players`)
 
   useEffect(() => {
     if (metaLoaded && !meta) ensureSession()
   }, [metaLoaded, meta])
 
-  if (!meta || !roster) return <p className="center muted">Chargement…</p>
+  if (!meta) return <p className="center muted">Chargement…</p>
 
   const game = getGame(meta.currentGame)
   const setMeta = (patch) => update(ref(db, `${ROOM}/meta`), patch)
@@ -32,7 +31,7 @@ export default function AdminPage() {
       </header>
 
       <section className="card">
-        <h3>Joueurs connectés ({connectedCount} / {Object.keys(roster).length})</h3>
+        <h3>Joueurs connectés ({connectedCount} / {PLAYER_IDS.length})</h3>
         <PlayerChips roster={roster} players={players} />
         <label className="check">
           <input type="checkbox" checked={!!meta.rosterLocked} onChange={(e) => setMeta({ rosterLocked: e.target.checked })} />
