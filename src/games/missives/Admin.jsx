@@ -1,7 +1,7 @@
 import { ref, set, update, remove } from 'firebase/database'
 import { db } from '../../firebase.js'
 import { useNode, connectedIds } from '../../lib/hooks.js'
-import { derangement, correctCount, teamValidator } from './logic.js'
+import { derangement, correctCount, teamValidator, roundScores, ranking } from './logic.js'
 import { ROOM, TEAMS, teamColor } from '../../lib/room.js'
 import { ROUNDS, REVEAL_ORDER, roundKey } from './rounds.js'
 
@@ -9,9 +9,13 @@ export default function MissivesAdmin({ roster, players }) {
   const base = `${ROOM}/games/missives`
   const [state] = useNode(`${base}/state`)
   const [boards] = useNode(`${base}/boards`)
+  // Points par manche et par équipe, conservés d'une manche à l'autre.
+  const [scores] = useNode(`${base}/scores`)
   const phase = state?.phase ?? 'lobby'
 
   async function start(round) {
+    if (scores?.[round] && !window.confirm(`Les points de la manche ${ROUNDS[round].label} seront effacés. Continuer ?`)) return
+    await remove(ref(db, `${base}/scores/${round}`))
     const ids = Object.keys(roster)
     await remove(ref(db, `${base}/boards`))
     const connected = connectedIds(players)
@@ -22,6 +26,8 @@ export default function MissivesAdmin({ roster, players }) {
     await set(ref(db, `${base}/state`), { phase: 'playing', round })
   }
   async function reset() {
+    if (scores && !window.confirm('Les points des deux manches seront effacés. Continuer ?')) return
+    await remove(ref(db, `${base}/scores`))
     await remove(ref(db, `${base}/boards`))
     await set(ref(db, `${base}/state`), { phase: 'lobby' })
   }
@@ -33,7 +39,15 @@ export default function MissivesAdmin({ roster, players }) {
 
   // `revealed` absent : l'écran projeté n'affiche pas les réponses.
   const revealed = state?.revealed ?? null
-  const setRevealed = (n) => update(ref(db, `${base}/state`), { revealed: n })
+  // Les points de la manche sont enregistrés pendant la révélation, avant que la suivante efface les plateaux.
+  const publish = (changes) =>
+    update(ref(db, base), {
+      [`scores/${roundKey(state)}`]: roundScores(boards, roster, TEAMS),
+      ...Object.fromEntries(Object.entries(changes).map(([k, v]) => [`state/${k}`, v])),
+    })
+  const setRevealed = (n) => publish({ revealed: n })
+  const hide = () => update(ref(db, `${base}/state`), { revealed: null, showScores: null })
+  const showScores = state?.showScores === true
 
   const total = Object.keys(roster).length
   const teams = TEAMS.map((team) => ({
@@ -74,10 +88,26 @@ export default function MissivesAdmin({ roster, players }) {
                 Révéler la suivante ({revealed} / {REVEAL_ORDER.length})
               </button>
               <button disabled={revealed >= REVEAL_ORDER.length} onClick={() => setRevealed(REVEAL_ORDER.length)}>Tout révéler</button>
-              <button className="ghost" onClick={() => setRevealed(null)}>Masquer les réponses</button>
+              {showScores ? (
+                <button onClick={() => publish({ showScores: null })}>Revenir aux réponses</button>
+              ) : (
+                <button
+                  className={revealed >= REVEAL_ORDER.length ? 'primary' : ''}
+                  disabled={revealed < REVEAL_ORDER.length}
+                  onClick={() => publish({ showScores: true })}
+                >
+                  Afficher les scores
+                </button>
+              )}
+              <button className="ghost" onClick={hide}>Masquer les réponses</button>
             </>
           )}
         </div>
+      )}
+      {scores && (
+        <p className="muted">
+          Cumul : {ranking(scores, Object.keys(ROUNDS), TEAMS).map((r) => `${r.team} ${r.total}`).join(' · ')}
+        </p>
       )}
       {phase === 'playing' && (
         <div className="team-boxes">

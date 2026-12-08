@@ -16,10 +16,24 @@
 /* Écran projeté : 15 réponses sur 5 colonnes et 3 rangées. */
 .mis-answers { flex: 1; width: min(152vh, 100%); max-height: 70vh; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1.4vh; }
 .mis-answer { display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; overflow: hidden; border: .4vh solid var(--team); border-radius: 14px; background: #141b30ee; }
-.mis-answer h4 { align-self: stretch; margin: 0; padding: .6vh 1vh; background: var(--team); color: #12131c; font-size: 2.3vh; text-align: center; }
+.mis-answer h4 { display: flex; align-items: center; justify-content: space-between; gap: .4vh; align-self: stretch; margin: 0; padding: .6vh; background: var(--team); color: #12131c; font-size: 2.3vh; text-align: center; }
 .mis-answer p { margin: auto 0; padding: .4vh 1vh; font-family: var(--font-question); font-weight: 600; font-size: 3.2vh; line-height: 1.15; color: var(--muted); text-align: center; }
 .mis-answer.shown p { color: #fff; }
 .mis-answer.shown { animation: mis-flip .45s ease-out; }
 .mis-answers.film img { flex: 1; min-height: 0; max-width: 100%; margin-top: .6vh; object-fit: contain; }
 .mis-answers.film .mis-answer.shown p { margin: 0; font-size: 1.7vh; }
+.mis-name { min-width: 0; }
+.mis-checks { display: flex; flex: none; gap: .3vh; }
+.mis-checks svg { width: 2.4vh; height: 2.4vh; visibility: hidden; }
+.mis-checks svg.found { visibility: visible; }
+
+/* Écran projeté : cumul des deux manches. */
+.mis-scores { width: min(130vh, 100%); border-collapse: separate; border-spacing: 0 1.4vh; font-family: var(--font-question); font-size: 4.2vh; text-align: center; }
+.mis-scores thead th { font-size: 2.6vh; color: var(--muted); }
+.mis-scores tbody tr { background: #141b30ee; }
+.mis-scores tbody td, .mis-scores tbody th { padding: 1.8vh 2vh; border-block: .4vh solid var(--team); }
+.mis-scores tbody tr > :first-child { border-left: .4vh solid var(--team); border-radius: 14px 0 0 14px; }
+.mis-scores tbody tr > :last-child { border-right: .4vh solid var(--team); border-radius: 0 14px 14px 0; }
+.mis-scores tbody th { color: var(--team); text-align: left; }
+.mis-scores .total { font-size: 5.6vh; font-weight: 700; }
 @keyframes mis-flip { from { transform: rotateY(90deg); } }

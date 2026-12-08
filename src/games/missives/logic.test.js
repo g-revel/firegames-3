@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { derangement, correctCount, swapUpdate, teamValidator } from './logic.js'
+import { derangement, correctCount, swapUpdate, teamValidator, teamsWhoFound, roundScores, ranking } from './logic.js'
 
 describe('missives', () => {
   it('derangement sans point fixe', () => {
@@ -22,6 +22,23 @@ describe('missives', () => {
     expect(teamValidator(boards, roster, 'X')).toBe('b')
     expect(teamValidator(boards, roster, 'Y')).toBeNull()
     expect(teamValidator(null, roster, 'X')).toBeNull()
+  })
+  it('les coches et les points viennent du plateau validé', () => {
+    const roster = { a: { team: 'X' }, b: { team: 'X' }, c: { team: 'Y' } }
+    const boards = {
+      a: { validated: true, validatedAt: 10, assignment: { a: 'a', b: 'c', c: 'b' } },
+      b: { validated: false, assignment: { a: 'a', b: 'b', c: 'c' } },
+      c: { validated: false, assignment: { a: 'a', b: 'b', c: 'c' } },
+    }
+    expect(teamsWhoFound(boards, roster, ['X', 'Y'], 'a')).toEqual(['X'])
+    expect(teamsWhoFound(boards, roster, ['X', 'Y'], 'b')).toEqual([])
+    expect(roundScores(boards, roster, ['X', 'Y'])).toEqual({ X: 1, Y: 0 })
+  })
+  it('classement cumulé sur les deux manches avec ex æquo', () => {
+    const scores = { music: { X: 3, Y: 5, Z: 1 }, film: { X: 4, Y: 2, Z: 0 } }
+    expect(ranking(scores, ['music', 'film'], ['X', 'Y', 'Z']).map((r) => [r.team, r.total, r.rank]))
+      .toEqual([['X', 7, 1], ['Y', 7, 1], ['Z', 1, 3]])
+    expect(ranking({ music: { X: 3 } }, ['music', 'film'], ['X'])[0].rounds).toEqual([3, null])
   })
   it('correctCount', () => {
     expect(correctCount({ a: 'a', b: 'c', c: 'b', d: 'd' })).toBe(2)

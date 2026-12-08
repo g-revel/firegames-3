@@ -31,3 +31,27 @@ export function teamValidator(boards, roster, team) {
     .filter(([pid, b]) => b.validated && roster[pid]?.team === team)
     .sort(([, a], [, b]) => (a.validatedAt ?? 0) - (b.validatedAt ?? 0))[0]?.[0] ?? null
 }
+
+// Les équipes qui ont placé la bonne réponse sur cette personne, d'après le plateau validé.
+export const teamsWhoFound = (boards, roster, teams, personId) =>
+  teams.filter((team) => {
+    const validator = teamValidator(boards, roster, team)
+    return validator !== null && boards[validator].assignment?.[personId] === personId
+  })
+
+// Points d'une manche : un par bonne réponse sur le plateau validé, 0 sans validation.
+export const roundScores = (boards, roster, teams) =>
+  Object.fromEntries(teams.map((team) => {
+    const validator = teamValidator(boards, roster, team)
+    return [team, validator === null ? 0 : correctCount(boards[validator].assignment)]
+  }))
+
+// Classement sur le cumul des manches ; les ex æquo partagent le même rang.
+export function ranking(scores, rounds, teams) {
+  const rows = teams.map((team) => ({
+    team,
+    rounds: rounds.map((r) => scores?.[r]?.[team] ?? null),
+    total: rounds.reduce((sum, r) => sum + (scores?.[r]?.[team] ?? 0), 0),
+  })).sort((a, b) => b.total - a.total)
+  return rows.map((row) => ({ ...row, rank: 1 + rows.filter((o) => o.total > row.total).length }))
+}
