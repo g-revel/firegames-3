@@ -10,7 +10,7 @@ export default function MissivesHost({ roster, players }) {
   const done = TEAMS.filter((team) => teamValidator(boards, roster, team))
   return (
     <div className="host-center">
-      <h1>Pseudo Matching</h1>
+      <h1>Shodo Matching</h1>
       {state?.phase === 'playing' ? (
         <p className="lead">Manche {ROUNDS[roundKey(state)].label} : retrouvez le {ROUNDS[roundKey(state)].favorite} de chacun !</p>
       ) : (

@@ -24,7 +24,7 @@ export default function ShodoHost({ players }) {
     return (
       <div className="host-center">
         <h1>Classement final</h1>
-        <div className="scoreboard">
+        <div className="so-ranking">
           {ranking.map(({ team, total }) => (
             <div key={team} className="so-rank" style={{ '--team': teamColor(team) }}>
               <span>{team}<small>{teamMembers(team).map((id) => ROSTER[id].name).join(' · ')}</small></span>
@@ -43,7 +43,8 @@ export default function ShodoHost({ players }) {
       {phase === 'answer' && <p className="lead">{round.instruction}<br />{round.hint}</p>}
       {phase === 'reveal' && <Board round={round} revealed={revealed} />}
       {phase !== 'reveal' && (
-        <div className="so-teams">
+        <div className={`so-teams ${phase === 'points' ? 'with-solution' : ''} ${round.answers.length > 4 ? 'long' : ''}`}>
+        {phase === 'points' && <Solution round={round} />}
           {TEAMS.map((team) => {
             const answer = game?.answers?.[round.id]?.[team]
             const referent = game?.referents?.[team]
@@ -63,6 +64,20 @@ export default function ShodoHost({ players }) {
           })}
         </div>
       )}
+    </div>
+  )
+}
+
+// La vraie réponse, pour comparer avec celles des équipes.
+function Solution({ round }) {
+  const Tag = ['ranked', 'order'].includes(round.type) ? 'ol' : 'ul'
+  return (
+    <div className="team-box so-solution" style={{ '--team': '#ffcc33' }}>
+      <h4>Bonne réponse</h4>
+      {round.type === 'number' && <p className="so-number">{round.solution}</p>}
+      <Tag className="so-given">
+        {board(round).map((a) => <li key={a.i}>{a.label} <b>({a.count})</b></li>)}
+      </Tag>
     </div>
   )
 }
@@ -88,7 +103,7 @@ function Board({ round, revealed }) {
 
 // Ce qu'une équipe a répondu, avec ce qui est juste.
 function Given({ round, answer, overrides }) {
-  if (!answer?.submitted) return <p className="muted">Pas de réponse</p>
+  if (!answer?.submitted) return <p className="muted so-none">Pas de réponse</p>
   if (round.type === 'number') return <p className="so-number">{answer.values[0]}</p>
   if (round.type === 'order') {
     return <ol className="so-given">{answer.values.map((i) => <li key={i}>{round.answers[i].label}</li>)}</ol>

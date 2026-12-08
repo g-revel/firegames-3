@@ -1,21 +1,6 @@
 {
   "rounds": [
     {
-      "id": "noel",
-      "type": "ranked",
-      "question": "Citez les trois premiers mots qui vous viennent en tête quand on parle de Noël",
-      "instruction": "Retrouvez les 6 réponses, de la plus citée à la moins citée.",
-      "hint": "Indice : la 6e réponse a été citée 2 fois.",
-      "answers": [
-        { "label": "Cadeau", "count": 8, "aliases": ["cadeaux", "kdo"] },
-        { "label": "Famille", "count": 7, "aliases": [] },
-        { "label": "Repas", "count": 4, "aliases": ["bouffe", "nourriture", "festin", "manger"] },
-        { "label": "Neige", "count": 3, "aliases": [] },
-        { "label": "Sapin", "count": 2, "aliases": ["sapin de noel", "arbre"] },
-        { "label": "Chocolat", "count": 2, "aliases": ["chocolats"] }
-      ]
-    },
-    {
       "id": "raclette",
       "type": "number",
       "question": "Sur 15 réponses, combien de personnes préfèrent la raclette à la fondue ou à la tartiflette ?",
@@ -66,9 +51,9 @@
     },
     {
       "id": "pates",
-      "type": "ranked",
+      "type": "set",
       "question": "Quels sont les 4 types de pâtes à avoir été cités plusieurs fois comme pâtes préférées ?",
-      "instruction": "Donnez-les dans l'ordre, de la plus citée à la moins citée.",
+      "instruction": "Citez les 4 types de pâtes.",
       "answers": [
         { "label": "Penne", "count": 3, "aliases": ["penne rigate", "pene", "penné"] },
         { "label": "Rigatoni", "count": 2, "aliases": ["rigatonis"] },
@@ -79,11 +64,26 @@
     {
       "id": "technos",
       "type": "duo",
-      "question": "Quelles sont vos technos préférées ?",
+      "question": "Cite tes 2 langages de programmation/techno préférés",
       "instruction": "Citez les 2 technos les plus citées, et combien de fois chacune l'a été.",
       "answers": [
         { "label": "Java", "count": 7, "aliases": [] },
         { "label": "TypeScript", "count": 6, "aliases": ["ts"] }
+      ]
+    },
+    {
+      "id": "noel",
+      "type": "ranked",
+      "question": "Citez les trois premiers mots qui vous viennent en tête quand on parle de Noël",
+      "instruction": "Retrouvez les 6 réponses, de la plus citée à la moins citée.",
+      "hint": "Indice : la 6e réponse a été citée 2 fois.",
+      "answers": [
+        { "label": "Cadeau", "count": 8, "aliases": ["cadeaux", "kdo"] },
+        { "label": "Famille", "count": 7, "aliases": [] },
+        { "label": "Repas", "count": 4, "aliases": ["bouffe", "nourriture", "festin", "manger"] },
+        { "label": "Neige", "count": 3, "aliases": [] },
+        { "label": "Sapin", "count": 2, "aliases": ["sapin de noel", "arbre"] },
+        { "label": "Chocolat", "count": 2, "aliases": ["chocolats"] }
       ]
     }
   ]

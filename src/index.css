@@ -57,18 +57,32 @@ th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line
 .big-number { font-size: 5rem; font-weight: 800; line-height: 1; margin: 16px 0; display: flex; flex-direction: column; align-items: center; }
 .big-number small { font-size: 1rem; font-weight: 400; color: var(--muted); }
 .big-number.dim { opacity: .6; }
-.host { min-height: 100dvh; padding: 3vw; }
+.host { min-height: 100dvh; display: flex; flex-direction: column; padding: 2vh 1.5vw; }
 /* QR code épinglé en haut à droite, au-dessus des jeux et de leurs fenêtres. */
 .host-qr { position: fixed; top: 1.5vh; right: 1vw; z-index: 20; }
-.host-qr svg { width: 13vh; height: 13vh; }
+.host-qr svg { width: 14vh; height: 14vh; }
 .host-qr .qr-url { display: none; }
-.host-center { padding: 0 15vh; }
-.host .team-boxes { width: min(1000px, 100%); grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left; }
-.host .team-line { font-size: 1.1rem; flex-wrap: wrap; }
-.team-status { text-align: center; font-weight: 700; }
-.host-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
-.host h1 { font-size: clamp(2rem, 4vw, 3.5rem); }
-.host .question { font-size: clamp(1.4rem, 3vw, 2.6rem); max-width: 1100px; }
+/* Tout est proportionnel à la hauteur de l'écran, et le contenu l'occupe entièrement. */
+.host-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; gap: 3vh; }
+.host-center > h1, .host-center > p { margin: 0; padding: 0 17vh; }
+.host h1 { font-size: 7vh; line-height: 1.15; }
+.host .question { font-size: 6vh; }
+.host .lead { font-size: 3.8vh; max-width: none; }
+.host-center > p.muted { font-size: 3vh; }
+.host .team-boxes { flex: 1; width: 100%; max-height: 70vh; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2vw; margin: 0; text-align: left; }
+.host .team-box { display: flex; flex-direction: column; border-width: .5vh; padding: 0 1vw 1vh; }
+.host .team-box h4 { margin: 0 -1vw; padding: 1.5vh 1vw; font-size: 4.4vh; }
+.host .team-box h4 small { font-size: 3vh; }
+.host .team-line { flex: 1; max-height: 13vh; flex-wrap: wrap; align-content: center; align-items: center; font-size: 4.2vh; font-weight: 600; }
+.host .team-line span:last-child { font-size: 2.2vh; }
+.host .team-status { margin: 1vh 0 0; font-size: 3.4vh; text-align: center; font-weight: 700; }
+.host .team-dot { width: 1.6vh; height: 1.6vh; }
+.host .big-number { margin: 0; font-size: 16vh; }
+.host .big-number small { font-size: 3vh; }
+.host .guess { font-size: 3.4vh; padding: 1.5vh 1.5vw; }
+.host .guess strong { font-size: 4.5vh; }
+.host .scoreboard { width: min(110vh, 100%); margin: 0; }
+.host .score-line { font-size: 3.8vh; padding: 1.2vh 1.5vw; }
 .lead { font-size: 1.4rem; max-width: 800px; color: var(--muted); }
 .guess-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .guess { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; display: flex; gap: 10px; align-items: center; opacity: .5; }

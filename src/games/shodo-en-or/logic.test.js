@@ -2,12 +2,13 @@ import { describe, it, expect } from 'vitest'
 import data from './data.json'
 import { board, matchAnswer, matches, orderScore, roundScore, teamTotal, toJudge } from './logic.js'
 
-const [noel, raclette, celebrations, musique, glace, pates, technos] = data.rounds
+const [raclette, celebrations, musique, glace, pates, technos, noel] = data.rounds
 const answer = (values, extra) => ({ submitted: true, values, ...extra })
 
 describe('shodo en or', () => {
-  it('7 manches, réponses rangées de la plus citée à la moins citée', () => {
+  it('7 manches, Noël en dernier, réponses rangées de la plus citée à la moins citée', () => {
     expect(data.rounds).toHaveLength(7)
+    expect(data.rounds.at(-1).id).toBe('noel')
     for (const r of data.rounds) expect(board(r).map((a) => a.label)).toEqual(r.answers.map((a) => a.label))
   })
 
@@ -26,14 +27,14 @@ describe('shodo en or', () => {
     expect(matches(musique, answer(['happy birthday', '', '']), { a0: -1 })).toEqual([-1, -1, -1])
   })
 
-  it('manches classées : 1 point par réponse, 1 de plus à la bonne place', () => {
+  it('Noël : 1 point par réponse, 1 de plus à la bonne place ; pâtes : 1 par type', () => {
     expect(roundScore(noel, answer(['cadeau', 'famille', 'repas', 'neige', 'chocolat', 'sapin']))).toBe(12)
-    expect(roundScore(pates, answer(['penne', 'spaghetti', 'rigatoni', 'coquillettes']))).toBe(8)
+    expect(roundScore(pates, answer(['spaghetti', 'penne', 'rigatoni', 'coquillettes']))).toBe(4)
     expect(roundScore(pates, answer(['rigatoni', 'penne', '', '']))).toBe(2)
   })
 
   it('raclette : selon l\'écart', () => {
-    expect([12, 11, 14, 9].map((n) => roundScore(raclette, answer([n])))).toEqual([3, 2, 1, 0])
+    expect([12, 11, 14, 9, 8].map((n) => roundScore(raclette, answer([n])))).toEqual([5, 3, 2, 1, 0])
   })
 
   it('classement : 8 moins les réponses à retirer, ex æquo libres', () => {
@@ -45,8 +46,9 @@ describe('shodo en or', () => {
   it('musique, glace et technos', () => {
     expect(roundScore(musique, answer(['bohemian rhapsody', 'x', 'all i want for christmas is you']))).toBe(2)
     expect(roundScore(glace, answer(['Pistache']))).toBe(3)
-    expect(roundScore(technos, answer(['ts', 'java'], { counts: [6, 7] }))).toBe(5)
-    expect(roundScore(technos, answer(['java', 'python'], { counts: [7, 6] }))).toBe(1)
+    expect(roundScore(technos, answer(['ts', 'java'], { counts: [6, 7] }))).toBe(6)
+    expect(roundScore(technos, answer(['java', 'python'], { counts: [7, 6] }))).toBe(3)
+    expect(roundScore(technos, answer(['java', 'ts'], { counts: [2, 2] }))).toBe(2)
   })
 
   it('les réponses écrites attendent la validation de l\'organisateur', () => {

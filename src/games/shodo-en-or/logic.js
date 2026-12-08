@@ -3,10 +3,10 @@
 // Barème des manches qui n'ont pas de règle imposée : tout est ici.
 export const POINTS = {
   ranked: { found: 1, rightPlace: 1 },
-  number: [3, 2, 1], // écart de 0, 1 ou 2
+  number: [5, 3, 2, 1], // écart de 0, 1, 2 ou 3
   set: 1,
   single: 3,
-  duo: { both: 3, count: 1 },
+  duo: { found: 1, count: 2 }, // par techno trouvée, puis par nombre exact
 }
 
 // Nombre de champs texte à remplir selon la manche.
@@ -93,7 +93,7 @@ export function roundScore(round, answer, overrides) {
     return hits.length * POINTS.ranked.found + found.filter((m, i) => rightPlace(round, i, m)).length * POINTS.ranked.rightPlace
   }
   const goodCounts = found.filter((m, i) => m >= 0 && Number(answer.counts?.[i]) === round.answers[m].count).length
-  return (hits.length === 2 ? POINTS.duo.both : 0) + goodCounts * POINTS.duo.count
+  return hits.length * POINTS.duo.found + goodCounts * POINTS.duo.count
 }
 
 // Total d'une équipe sur les manches dont les points ont été affichés.
