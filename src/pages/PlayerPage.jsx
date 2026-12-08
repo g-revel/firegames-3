@@ -1,16 +1,14 @@
 import { useEffect, useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
 import { useNode } from '../lib/hooks.js'
-import { claimName, startPresence, storedPid, storePid, clearPid, normalizeCode } from '../lib/room.js'
+import { claimName, startPresence, storedPid, storePid, clearPid, ROOM } from '../lib/room.js'
 import { getGame } from '../lib/games.js'
 import { TeamDot } from '../components/Common.jsx'
 
 export default function PlayerPage() {
-  const code = normalizeCode(useParams().code)
-  const [meta, metaLoaded] = useNode(`rooms/${code}/meta`)
-  const [roster] = useNode(`rooms/${code}/roster`)
-  const [players] = useNode(`rooms/${code}/players`)
-  const [pid, setPid] = useState(() => storedPid(code))
+  const [meta, metaLoaded] = useNode(`${ROOM}/meta`)
+  const [roster] = useNode(`${ROOM}/roster`)
+  const [players] = useNode(`${ROOM}/players`)
+  const [pid, setPid] = useState(() => storedPid())
   const [error, setError] = useState(null)
   const [pending, setPending] = useState(null)
 
@@ -21,27 +19,27 @@ export default function PlayerPage() {
     if (!exists || !pid) return undefined
     let unsub
     let cancelled = false
-    claimName(code, pid).then((res) => {
+    claimName(pid).then((res) => {
       if (cancelled) return
-      if (res.ok) unsub = startPresence(code, pid)
+      if (res.ok) unsub = startPresence(pid)
       else {
-        clearPid(code)
+        clearPid()
         setPid(null)
         setError(res.reason === 'locked' ? 'La partie est verrouillée.' : 'Ce nom est déjà pris.')
       }
     })
     return () => { cancelled = true; unsub?.() }
-  }, [exists, code, pid])
+  }, [exists, pid])
 
   if (!metaLoaded) return <p className="center muted">Chargement…</p>
-  if (!exists) return <p className="center">Salle {code} introuvable. <Link to="/">Retour</Link></p>
+  if (!exists) return <p className="center muted">En attente de l&apos;organisateur…</p>
 
   if (!pid) {
     const taken = (id) => players?.[id]?.connected
     const list = Object.entries(roster).sort(([, a], [, b]) => a.name.localeCompare(b.name))
     const confirm = async () => {
-      const res = await claimName(code, pending)
-      if (res.ok) { storePid(code, pending); setPid(pending); setError(null) }
+      const res = await claimName(pending)
+      if (res.ok) { storePid(pending); setPid(pending); setError(null) }
       else setError(res.reason === 'locked' ? 'La partie est verrouillée.' : 'Ce nom vient d\'être pris.')
       setPending(null)
     }
@@ -73,9 +71,9 @@ export default function PlayerPage() {
     <main className="page narrow">
       <header className="player-head">
         <span><TeamDot team={roster[pid]?.team} />{roster[pid]?.name}</span>
-        <button className="small ghost" onClick={() => { clearPid(code); setPid(null) }}>Changer</button>
+        <button className="small ghost" onClick={() => { clearPid(); setPid(null) }}>Changer</button>
       </header>
-      {game ? <game.Player code={code} roster={roster} players={players} pid={pid} /> : <p className="center muted">En attente du prochain jeu…</p>}
+      {game ? <game.Player roster={roster} players={players} pid={pid} /> : <p className="center muted">En attente du prochain jeu…</p>}
     </main>
   )
 }

@@ -4,11 +4,15 @@ import MissivesHost from '../games/missives/Host.jsx'
 import CspAdmin from '../games/connaitre-son-peuple/Admin.jsx'
 import CspPlayer from '../games/connaitre-son-peuple/Player.jsx'
 import CspHost from '../games/connaitre-son-peuple/Host.jsx'
+import GreedAdmin from '../games/spin-and-greed/Admin.jsx'
+import GreedPlayer from '../games/spin-and-greed/Player.jsx'
+import GreedHost from '../games/spin-and-greed/Host.jsx'
 
-// Chaque jeu : { id, title, Admin, Player, Host } – props communes : { code, roster, players, pid? }
+// Chaque jeu : { id, title, Admin, Player, Host } – props communes : { roster, players, pid? }
 export const GAMES = [
   { id: 'missives', title: 'Les Missives secrètes', Admin: MissivesAdmin, Player: MissivesPlayer, Host: MissivesHost },
   { id: 'csp', title: 'Connaître son peuple', Admin: CspAdmin, Player: CspPlayer, Host: CspHost },
+  { id: 'greed', title: 'Spin and Greed', Admin: GreedAdmin, Player: GreedPlayer, Host: GreedHost },
 ]
 
 export const getGame = (id) => GAMES.find((g) => g.id === id)

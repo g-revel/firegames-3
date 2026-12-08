@@ -22,11 +22,9 @@ button.ghost { background: transparent; }
 button.small { padding: 4px 8px; font-size: .8rem; }
 button.wide { width: 100%; padding: 14px; margin-top: 12px; }
 input { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
-.code-input { text-align: center; font-size: 2rem; letter-spacing: .3em; text-transform: uppercase; width: 100%; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 12px 0; }
 .card h3 { margin-top: 0; }
 .admin-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.room-code { font-size: 3rem; font-weight: 800; letter-spacing: .15em; }
 .check { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
 table { width: 100%; border-collapse: collapse; margin-top: 10px; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }

@@ -5,8 +5,8 @@ export function TeamDot({ team }) {
   return <span className="team-dot" style={{ background: teamColor(team) }} title={team} />
 }
 
-export function JoinQR({ code, size = 160 }) {
-  const url = `${window.location.origin}/r/${code}`
+export function JoinQR({ size = 160 }) {
+  const url = `${window.location.origin}/`
   return (
     <div className="qr">
       <div className="qr-box">

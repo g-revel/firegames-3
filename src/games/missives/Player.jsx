@@ -3,9 +3,10 @@ import { ref, set, update } from 'firebase/database'
 import { db } from '../../firebase.js'
 import { useNode } from '../../lib/hooks.js'
 import { derangement, swapUpdate } from './logic.js'
+import { ROOM } from '../../lib/room.js'
 
-export default function MissivesPlayer({ code, roster, pid }) {
-  const base = `rooms/${code}/games/missives`
+export default function MissivesPlayer({ roster, pid }) {
+  const base = `${ROOM}/games/missives`
   const [state] = useNode(`${base}/state`)
   const [board, loaded] = useNode(`${base}/boards/${pid}`)
   const [selected, setSelected] = useState(null)

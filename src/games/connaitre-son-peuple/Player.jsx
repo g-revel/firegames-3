@@ -2,9 +2,10 @@ import { useState } from 'react'
 import { ref, set } from 'firebase/database'
 import { db } from '../../firebase.js'
 import { useNode } from '../../lib/hooks.js'
+import { ROOM } from '../../lib/room.js'
 
-export default function CspPlayer({ code, pid }) {
-  const base = `rooms/${code}/games/csp`
+export default function CspPlayer({ pid }) {
+  const base = `${ROOM}/games/csp`
   const [state] = useNode(`${base}/state`)
   const [guess] = useNode(`${base}/guesses/${pid}`)
   const [score] = useNode(`${base}/scores/${pid}`)

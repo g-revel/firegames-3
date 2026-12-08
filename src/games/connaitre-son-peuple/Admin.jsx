@@ -4,11 +4,12 @@ import { useNode, connectedIds } from '../../lib/hooks.js'
 import { TeamDot } from '../../components/Common.jsx'
 import data from './data.json'
 import { computeDeltas, TOTAL_RESPONDENTS } from './logic.js'
+import { ROOM } from '../../lib/room.js'
 
 const questions = data.questions
 
-export default function CspAdmin({ code, roster, players }) {
-  const base = `rooms/${code}/games/csp`
+export default function CspAdmin({ roster, players }) {
+  const base = `${ROOM}/games/csp`
   const [state] = useNode(`${base}/state`)
   const [guesses] = useNode(`${base}/guesses`)
   const [scores] = useNode(`${base}/scores`)

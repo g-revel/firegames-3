@@ -3,9 +3,10 @@ import { db } from '../../firebase.js'
 import { useNode, connectedIds } from '../../lib/hooks.js'
 import { TeamDot } from '../../components/Common.jsx'
 import { derangement, correctCount } from './logic.js'
+import { ROOM } from '../../lib/room.js'
 
-export default function MissivesAdmin({ code, roster, players }) {
-  const base = `rooms/${code}/games/missives`
+export default function MissivesAdmin({ roster, players }) {
+  const base = `${ROOM}/games/missives`
   const [state] = useNode(`${base}/state`)
   const [boards] = useNode(`${base}/boards`)
   const phase = state?.phase ?? 'lobby'

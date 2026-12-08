@@ -1,64 +1,34 @@
-import { useState } from 'react'
-import { useNavigate, useParams, Link } from 'react-router-dom'
+import { useEffect } from 'react'
 import { ref, update } from 'firebase/database'
 import { db } from '../firebase.js'
 import { useNode } from '../lib/hooks.js'
-import { createRoom, normalizeCode } from '../lib/room.js'
+import { ROOM, ensureSession, resetSession } from '../lib/room.js'
 import { GAMES, getGame } from '../lib/games.js'
 import { JoinQR, PlayerChips } from '../components/Common.jsx'
 
 export default function AdminPage() {
-  const { code } = useParams()
-  return code ? <AdminRoom code={normalizeCode(code)} /> : <AdminHome />
-}
+  const [meta, metaLoaded] = useNode(`${ROOM}/meta`)
+  const [roster] = useNode(`${ROOM}/roster`)
+  const [players] = useNode(`${ROOM}/players`)
 
-function AdminHome() {
-  const navigate = useNavigate()
-  const [resume, setResume] = useState('')
-  const [busy, setBusy] = useState(false)
-  async function create() {
-    setBusy(true)
-    try {
-      navigate(`/admin/${await createRoom()}`)
-    } finally {
-      setBusy(false)
-    }
-  }
-  return (
-    <main className="page narrow center">
-      <h1>Espace organisateur</h1>
-      <button className="primary wide" onClick={create} disabled={busy}>Créer une salle</button>
-      <p className="muted">ou reprendre une salle existante</p>
-      <form className="row" onSubmit={(e) => { e.preventDefault(); if (resume) navigate(`/admin/${normalizeCode(resume)}`) }}>
-        <input className="code-input" value={resume} onChange={(e) => setResume(e.target.value)} placeholder="CODE" maxLength={4} />
-        <button>Reprendre</button>
-      </form>
-      <Link to="/" className="muted">Accueil</Link>
-    </main>
-  )
-}
+  useEffect(() => {
+    if (metaLoaded && !meta) ensureSession()
+  }, [metaLoaded, meta])
 
-function AdminRoom({ code }) {
-  const [meta, metaLoaded] = useNode(`rooms/${code}/meta`)
-  const [roster] = useNode(`rooms/${code}/roster`)
-  const [players] = useNode(`rooms/${code}/players`)
-
-  if (!metaLoaded) return <p className="center muted">Chargement…</p>
-  if (!meta || !roster) return <p className="center">Salle {code} introuvable. <Link to="/admin">Retour</Link></p>
+  if (!meta || !roster) return <p className="center muted">Chargement…</p>
 
   const game = getGame(meta.currentGame)
-  const setMeta = (patch) => update(ref(db, `rooms/${code}/meta`), patch)
+  const setMeta = (patch) => update(ref(db, `${ROOM}/meta`), patch)
   const connectedCount = Object.values(players ?? {}).filter((p) => p.connected).length
 
   return (
     <main className="page">
       <header className="admin-head">
         <div>
-          <div className="muted">Salle</div>
-          <div className="room-code">{code}</div>
-          <a href={`/r/${code}/host`} target="_blank" rel="noreferrer">Ouvrir l&apos;écran host ↗</a>
+          <h1>Espace organisateur</h1>
+          <a href="/host" target="_blank" rel="noreferrer">Ouvrir l&apos;écran host ↗</a>
         </div>
-        <JoinQR code={code} size={110} />
+        <JoinQR size={110} />
       </header>
 
       <section className="card">
@@ -71,15 +41,23 @@ function AdminRoom({ code }) {
       </section>
 
       <section className="card">
-        <h3>Jeu en cours</h3>
+        <h3>Choix du jeu</h3>
         <div className="row">
+          <button className={game ? '' : 'primary'} onClick={() => setMeta({ currentGame: null })}>Accueil</button>
           {GAMES.map((g) => (
             <button key={g.id} className={meta.currentGame === g.id ? 'primary' : ''} onClick={() => setMeta({ currentGame: g.id })}>{g.title}</button>
           ))}
         </div>
       </section>
 
-      {game && <game.Admin code={code} roster={roster} players={players} />}
+      {game && <game.Admin roster={roster} players={players} />}
+
+      <button
+        className="ghost small"
+        onClick={() => window.confirm('Effacer toutes les parties et tous les scores ?') && resetSession()}
+      >
+        Nouvelle session
+      </button>
     </main>
   )
 }

@@ -1,14 +1,9 @@
-import { ref, set, get, runTransaction, onValue, onDisconnect, serverTimestamp } from 'firebase/database'
+import { ref, set, get, update, runTransaction, onValue, onDisconnect, serverTimestamp } from 'firebase/database'
 import { db, auth } from '../firebase.js'
 import missivesData from '../games/missives/data.json'
 
-const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
-
-export function randomCode() {
-  return Array.from({ length: 4 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join('')
-}
-
-export const normalizeCode = (code) => (code ?? '').trim().toUpperCase()
+// Session unique : tout vit sous ce nœud.
+export const ROOM = 'rooms/main'
 
 // Roster par défaut : les personnes des Missives secrètes (même source que BijinTohyo).
 export function defaultRoster() {
@@ -17,28 +12,26 @@ export function defaultRoster() {
   )
 }
 
-export async function createRoom() {
-  for (let i = 0; i < 10; i++) {
-    const code = randomCode()
-    const snap = await get(ref(db, `rooms/${code}/meta`))
-    if (snap.exists()) continue
-    await set(ref(db, `rooms/${code}`), {
-      meta: { createdAt: serverTimestamp(), currentGame: null, rosterLocked: false },
-      roster: defaultRoster(),
-    })
-    return code
-  }
-  throw new Error('Impossible de générer un code de salle')
+const freshMeta = () => ({ createdAt: serverTimestamp(), currentGame: null, rosterLocked: false })
+
+// Crée la session au premier passage de l'organisateur.
+export async function ensureSession() {
+  const snap = await get(ref(db, `${ROOM}/meta`))
+  if (!snap.exists()) await update(ref(db, ROOM), { meta: freshMeta(), roster: defaultRoster() })
 }
+
+// Efface les parties et recharge le roster. Les joueurs connectés le restent.
+export const resetSession = () =>
+  update(ref(db, ROOM), { meta: freshMeta(), roster: defaultRoster(), games: null })
 
 // Réserve un nom du roster. Transaction : un nom pris par un joueur connecté est refusé,
 // celui d'un joueur déconnecté (ou du même appareil) est récupéré.
-export async function claimName(code, pid) {
+export async function claimName(pid) {
   const uid = auth.currentUser.uid
-  const meta = (await get(ref(db, `rooms/${code}/meta`))).val()
-  const existing = (await get(ref(db, `rooms/${code}/players/${pid}`))).val()
+  const meta = (await get(ref(db, `${ROOM}/meta`))).val()
+  const existing = (await get(ref(db, `${ROOM}/players/${pid}`))).val()
   if (meta?.rosterLocked && !existing) return { ok: false, reason: 'locked' }
-  const result = await runTransaction(ref(db, `rooms/${code}/players/${pid}`), (cur) => {
+  const result = await runTransaction(ref(db, `${ROOM}/players/${pid}`), (cur) => {
     if (cur && cur.connected && cur.uid !== uid) return undefined // abandon
     return { uid, connected: true, joinedAt: cur?.joinedAt ?? Date.now() }
   })
@@ -46,8 +39,8 @@ export async function claimName(code, pid) {
 }
 
 // Marque le joueur connecté, et déconnecté automatiquement à la perte de connexion.
-export function startPresence(code, pid) {
-  const connectedRef = ref(db, `rooms/${code}/players/${pid}/connected`)
+export function startPresence(pid) {
+  const connectedRef = ref(db, `${ROOM}/players/${pid}/connected`)
   return onValue(ref(db, '.info/connected'), (snap) => {
     if (snap.val() === true) {
       onDisconnect(connectedRef).set(false)
@@ -56,9 +49,10 @@ export function startPresence(code, pid) {
   })
 }
 
-export const storedPid = (code) => localStorage.getItem(`fg3:${code}:pid`)
-export const storePid = (code, pid) => localStorage.setItem(`fg3:${code}:pid`, pid)
-export const clearPid = (code) => localStorage.removeItem(`fg3:${code}:pid`)
+const PID_KEY = 'fg3:pid'
+export const storedPid = () => localStorage.getItem(PID_KEY)
+export const storePid = (pid) => localStorage.setItem(PID_KEY, pid)
+export const clearPid = () => localStorage.removeItem(PID_KEY)
 
 export const teamColors = {
   'Bene Gesserit': '#b58cf0',

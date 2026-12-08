@@ -1,9 +1,10 @@
 import { useNode } from '../../lib/hooks.js'
 import { JoinQR, PlayerChips } from '../../components/Common.jsx'
+import { ROOM } from '../../lib/room.js'
 
-export default function MissivesHost({ code, roster, players }) {
-  const [state] = useNode(`rooms/${code}/games/missives/state`)
-  const [boards] = useNode(`rooms/${code}/games/missives/boards`)
+export default function MissivesHost({ roster, players }) {
+  const [state] = useNode(`${ROOM}/games/missives/state`)
+  const [boards] = useNode(`${ROOM}/games/missives/boards`)
   const all = Object.values(boards ?? {})
   const done = all.filter((b) => b.validated).length
   return (
@@ -17,7 +18,7 @@ export default function MissivesHost({ code, roster, players }) {
         <div className="big-number">{done} / {all.length}<small>joueurs ont validé</small></div>
       ) : (
         <>
-          <JoinQR code={code} size={220} />
+          <JoinQR size={220} />
           <PlayerChips roster={roster} players={players} />
         </>
       )}

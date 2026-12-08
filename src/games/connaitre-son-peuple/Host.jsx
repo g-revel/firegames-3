@@ -1,8 +1,9 @@
 import { useNode } from '../../lib/hooks.js'
 import { JoinQR, PlayerChips, TeamDot } from '../../components/Common.jsx'
+import { ROOM } from '../../lib/room.js'
 
-export default function CspHost({ code, roster, players }) {
-  const base = `rooms/${code}/games/csp`
+export default function CspHost({ roster, players }) {
+  const base = `${ROOM}/games/csp`
   const [state] = useNode(`${base}/state`)
   const [guesses] = useNode(`${base}/guesses`)
   const [scores] = useNode(`${base}/scores`)
@@ -17,7 +18,7 @@ export default function CspHost({ code, roster, players }) {
       <div className="host-center">
         <h1>Connaître son peuple</h1>
         <p className="lead">Combien de personnes ont répondu « oui » ? Devinez au plus juste !</p>
-        <JoinQR code={code} size={220} />
+        <JoinQR size={220} />
         <PlayerChips roster={roster} players={players} />
       </div>
     )

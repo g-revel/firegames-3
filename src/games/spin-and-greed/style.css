@@ -1,0 +1,103 @@
+.sg {
+  --gold: #ffcc33; --pink: #f27ab0; --ink: #1d2140;
+  position: fixed; inset: 0; display: flex; flex-direction: column; gap: 2vh; padding: 2vh 2vw;
+  background: url('./casino-pink-background.jpg') center / cover; color: #fff;
+}
+.sg-scores { display: flex; justify-content: center; gap: 1.5vw; }
+.sg-team { display: flex; align-items: center; gap: 1vw; min-width: 14vw; justify-content: space-between;
+  background: rgba(29, 33, 64, .85); border: 3px solid transparent; border-radius: 14px; padding: 1vh 1.2vw; font-size: 2.4vh; }
+.sg-team strong { font-size: 4vh; }
+.sg-team img { width: 7vh; height: 7vh; object-fit: contain; }
+.sg-team span { margin-right: auto; }
+.sg-rank { display: flex; align-items: center; gap: 1vw; }
+.sg-rank img { width: 8vh; height: 8vh; object-fit: contain; }
+.sg-team.active { border-color: #fff; background: #c2337a; }
+.sg-main { flex: 1; display: flex; align-items: center; justify-content: center; gap: 2vw; min-height: 0; }
+.sg-side { display: flex; flex-direction: column; align-items: center; gap: 3vh; flex: none; width: min(15vw, 28vh); }
+/* Le PNG du logo a de larges bords noirs : on les recadre. */
+.sg-logo { width: 100%; aspect-ratio: 604 / 772; overflow: hidden; border-radius: 16px; box-shadow: 0 8px 30px #0008; }
+.sg-logo img { display: block; width: 124.17%; margin: -21.19% 0 0 -12.58%; }
+.sg-banner { background: rgba(29, 33, 64, .9); border-radius: 12px; padding: 1.5vh 1vw; text-align: center; font-size: 2.4vh; font-weight: 700; }
+
+/* La grille occupe tout l'espace restant : les cases sont rectangulaires et suivent la taille de l'écran. */
+.sg-grid { flex: 1; align-self: stretch; min-width: 0; display: grid; gap: 1.6vh; padding: 1vh 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+.sg-cell { position: relative; overflow: hidden; border-radius: 14px; border: .4vh solid #ffffff55; background: var(--ink);
+  transition: transform .15s, box-shadow .15s, border-color .15s; }
+.sg-cell img, .sg-cell .sg-placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sg-placeholder { width: 100%; height: 100%; display: grid; place-items: center; font-size: 6vh; font-weight: 800; color: var(--pink); }
+.sg-number { position: absolute; right: .6vh; bottom: .4vh; min-width: 3vh; padding: 0 .6vh; border-radius: .8vh;
+  background: #0007; color: #ffffffb3; text-align: center; font-size: 1.8vh; font-weight: 600; }
+.sg-cell.gold { border-color: var(--gold); box-shadow: 0 0 1.4vh .5vh var(--gold), inset 0 0 2.2vh var(--gold); transform: scale(1.05); }
+/* Case jouée : éteinte, barrée, avec le nom de l'équipe qui l'a prise. */
+.sg-cell.done { border-color: #0009; background: #08060f; transform: scale(.94); }
+.sg-cell.done img, .sg-cell.done .sg-placeholder, .sg-cell.done .sg-number { filter: grayscale(1) brightness(.35); }
+.sg-taken { position: absolute; inset: 0; display: grid; place-items: center; background: #05030acc; }
+.sg-cross { position: absolute; font-size: 14vh; line-height: 1; color: #d6293e; opacity: .75; }
+.sg-owner { position: relative; background: #fff; color: #8f1425; border-radius: 999px; padding: .3vh 1.2vw; font-weight: 800; font-size: 2.4vh; }
+
+.sg-lever { position: relative; flex: none; width: 9vh; height: 50vh; }
+.sg-base { position: absolute; bottom: 0; left: 0; width: 100%; height: 14vh; border-radius: 18px;
+  background: linear-gradient(90deg, #2a2f57, #555c94, #1d2140); border: 3px solid #fff8; }
+.sg-arm { position: absolute; bottom: 7vh; left: 0; width: 100%; height: 40vh; display: flex; flex-direction: column; align-items: center; transform-origin: bottom; }
+.sg-ball { width: 9vh; height: 9vh; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd1e6, #e63b8a 45%, #7d1048); box-shadow: 0 6px 16px #0008; }
+.sg-rod { width: 2.4vh; flex: 1; background: linear-gradient(90deg, #777, #fff, #666); }
+.sg-lever.pulled .sg-arm { animation: sg-pull 1.2s ease-in-out; }
+@keyframes sg-pull { 40%, 55% { transform: scaleY(.25); } }
+
+.sg-overlay { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0418cc; z-index: 10; }
+.sg-modal { width: 80vw; max-height: 94vh; overflow: auto; text-align: center; background: var(--ink);
+  border: 5px solid var(--pink); border-radius: 24px; padding: 3vh 3vw; animation: sg-pop .25s ease-out; }
+.sg-modal.gold { border-color: var(--gold); box-shadow: 0 0 40px var(--gold); }
+@keyframes sg-pop { from { transform: scale(.85); opacity: 0; } }
+.sg-title { font-size: 4vh; font-weight: 800; text-transform: uppercase; color: var(--pink); }
+.sg-badge { margin-left: 1vw; background: var(--gold); color: var(--ink); border-radius: 999px; padding: .3vh 1vw; font-size: 2.4vh; }
+.sg-preview { height: 32vh; margin: 2vh auto; display: flex; justify-content: center; }
+.sg-preview img { max-width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }
+.sg-preview .sg-placeholder { width: 32vh; border: 3px dashed var(--pink); border-radius: 14px; }
+.sg-text { font-size: 4.2vh; white-space: pre-line; margin: 2vh 0; }
+.sg-stakes { font-size: 2.6vh; }
+.sg-answer { font-size: 4.2vh; font-weight: 800; color: var(--gold); }
+.sg-gain { font-size: 3.4vh; font-weight: 700; }
+.sg-modal .score-line { font-size: 3.4vh; padding: 1.2vh 2vw; }
+.sg-gain.win { color: var(--ok); } .sg-gain.lose { color: var(--bad); }
+
+.sg-admin-teams { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.sg-admin-teams > div { display: flex; flex-direction: column; gap: 6px; border: 2px solid var(--line); border-radius: 12px; padding: 8px; }
+.sg-admin-teams > div.active { border-color: var(--accent); }
+.sg-admin-teams img { align-self: center; width: 56px; height: 56px; object-fit: contain; }
+.sg-admin-teams input { width: 100%; padding: 6px 8px; }
+.sg-admin-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+.sg-admin-grid button { padding: 16px 4px; }
+.sg-admin-grid button.gold { border: 3px solid #ffcc33; }
+button.sg-good { background: var(--ok); color: #08210f; }
+button.sg-bad { background: var(--bad); color: #2a0808; }
+
+/* --- Décor de Noël --- */
+.sg-snow, .sg-celebration { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.sg-snow { z-index: 5; }
+.sg-snow span { position: absolute; top: -2vh; border-radius: 50%; background: #fff; box-shadow: 0 0 .6vh #fff;
+  animation: sg-fall linear infinite; }
+@keyframes sg-fall { to { transform: translate(var(--drift), 104vh); } }
+
+.sg-garland { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-around; pointer-events: none;
+  border-top: .3vh solid #1f6b3a; }
+.sg-garland span { width: 1vh; height: 1.5vh; border-radius: 50%; color: #ff3b4e; background: currentColor;
+  box-shadow: 0 0 1.4vh .4vh currentColor; animation: sg-blink 1.6s ease-in-out infinite; }
+.sg-garland span:nth-child(4n+2) { color: #ffd23f; animation-delay: -.4s; }
+.sg-garland span:nth-child(4n+3) { color: #35e07a; animation-delay: -.8s; }
+.sg-garland span:nth-child(4n) { color: #4cb8ff; animation-delay: -1.2s; }
+@keyframes sg-blink { 50% { opacity: .25; box-shadow: none; } }
+
+/* Le traîneau traverse l'écran de temps en temps (les emojis regardent vers la gauche). */
+.sg-sleigh { position: fixed; top: 12vh; left: 100%; z-index: 6; white-space: nowrap; font-size: 4vh; pointer-events: none;
+  animation: sg-fly 40s linear 5s infinite; }
+@keyframes sg-fly {
+  0% { transform: translate(0, 0); }
+  12% { transform: translate(-65vw, -3vh); }
+  25%, 100% { transform: translate(calc(-100vw - 100%), 1vh); }
+}
+
+.sg-celebration span { position: absolute; top: -8vh; font-size: 4vh; animation: sg-rain linear forwards; }
+@keyframes sg-rain { to { transform: translateY(116vh) rotate(360deg); } }
+.sg-modal { position: relative; z-index: 1; }
