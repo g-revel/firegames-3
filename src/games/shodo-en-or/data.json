@@ -1,0 +1,90 @@
+{
+  "rounds": [
+    {
+      "id": "noel",
+      "type": "ranked",
+      "question": "Citez les trois premiers mots qui vous viennent en tête quand on parle de Noël",
+      "instruction": "Retrouvez les 6 réponses, de la plus citée à la moins citée.",
+      "hint": "Indice : la 6e réponse a été citée 2 fois.",
+      "answers": [
+        { "label": "Cadeau", "count": 8, "aliases": ["cadeaux", "kdo"] },
+        { "label": "Famille", "count": 7, "aliases": [] },
+        { "label": "Repas", "count": 4, "aliases": ["bouffe", "nourriture", "festin", "manger"] },
+        { "label": "Neige", "count": 3, "aliases": [] },
+        { "label": "Sapin", "count": 2, "aliases": ["sapin de noel", "arbre"] },
+        { "label": "Chocolat", "count": 2, "aliases": ["chocolats"] }
+      ]
+    },
+    {
+      "id": "raclette",
+      "type": "number",
+      "question": "Sur 15 réponses, combien de personnes préfèrent la raclette à la fondue ou à la tartiflette ?",
+      "instruction": "Donnez un nombre entre 0 et 15.",
+      "max": 15,
+      "solution": 12,
+      "answers": [
+        { "label": "Raclette", "count": 12 },
+        { "label": "Fondue", "count": 2 },
+        { "label": "Tartiflette", "count": 1 }
+      ]
+    },
+    {
+      "id": "celebrations",
+      "type": "order",
+      "question": "Quel est votre Celebrations préféré ?",
+      "instruction": "Classez les 8 réponses, de la plus citée à la moins citée.",
+      "answers": [
+        { "label": "Maltesers", "count": 6 },
+        { "label": "Snickers", "count": 3 },
+        { "label": "Bounty", "count": 2 },
+        { "label": "Twix", "count": 2 },
+        { "label": "Milkyway", "count": 1 },
+        { "label": "Mars", "count": 1 },
+        { "label": "Dove / Galaxy", "count": 0 },
+        { "label": "Aucun", "count": 0 }
+      ]
+    },
+    {
+      "id": "musique",
+      "type": "set",
+      "question": "Quelle est selon vous la musique la plus connue au monde ?",
+      "instruction": "Citez 3 chansons qui ont été citées plus d'une fois.",
+      "answers": [
+        { "label": "Happy Birthday", "count": 3, "aliases": ["happy birthday to you", "joyeux anniversaire"] },
+        { "label": "All I Want for Christmas", "count": 2, "aliases": ["all i want for christmas is you", "all i want", "mariah carey"] },
+        { "label": "Bohemian Rhapsody", "count": 2, "aliases": ["bohemian", "bohemian rapsody", "bohemien rhapsody"] }
+      ]
+    },
+    {
+      "id": "glace",
+      "type": "single",
+      "question": "Quel est le seul parfum de glace à avoir été cité plusieurs fois comme préféré ?",
+      "instruction": "Une seule réponse.",
+      "answers": [
+        { "label": "Pistache", "count": 4, "aliases": ["pistaches"] }
+      ]
+    },
+    {
+      "id": "pates",
+      "type": "ranked",
+      "question": "Quels sont les 4 types de pâtes à avoir été cités plusieurs fois comme pâtes préférées ?",
+      "instruction": "Donnez-les dans l'ordre, de la plus citée à la moins citée.",
+      "answers": [
+        { "label": "Penne", "count": 3, "aliases": ["penne rigate", "pene", "penné"] },
+        { "label": "Rigatoni", "count": 2, "aliases": ["rigatonis"] },
+        { "label": "Coquillettes", "count": 2, "aliases": ["coquillette"] },
+        { "label": "Spaghetti", "count": 2, "aliases": ["spaghettis", "spagetti", "spagettis"] }
+      ]
+    },
+    {
+      "id": "technos",
+      "type": "duo",
+      "question": "Quelles sont vos technos préférées ?",
+      "instruction": "Citez les 2 technos les plus citées, et combien de fois chacune l'a été.",
+      "answers": [
+        { "label": "Java", "count": 7, "aliases": [] },
+        { "label": "TypeScript", "count": 6, "aliases": ["ts"] }
+      ]
+    }
+  ]
+}
