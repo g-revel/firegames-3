@@ -13,7 +13,7 @@
 .sg-rank img { width: 8vh; height: 8vh; object-fit: contain; }
 .sg-team.active { border-color: #fff; background: #c2337a; }
 .sg-main { flex: 1; display: flex; align-items: center; justify-content: center; gap: 2vw; min-height: 0; }
-.sg-side { display: flex; flex-direction: column; align-items: center; gap: 3vh; flex: none; width: min(15vw, 28vh); }
+.sg-side { display: flex; flex-direction: column; align-items: center; gap: 1.6vh; flex: none; width: min(15vw, 28vh); }
 /* Le PNG du logo a de larges bords noirs : on les recadre. */
 .sg-logo { width: 100%; aspect-ratio: 604 / 772; overflow: hidden; border-radius: 16px; box-shadow: 0 8px 30px #0008; }
 .sg-logo img { display: block; width: 124.17%; margin: -21.19% 0 0 -12.58%; }
@@ -29,12 +29,25 @@
 .sg-number { position: absolute; right: .6vh; bottom: .4vh; min-width: 3vh; padding: 0 .6vh; border-radius: .8vh;
   background: #0007; color: #ffffffb3; text-align: center; font-size: 1.8vh; font-weight: 600; }
 .sg-cell.gold { border-color: var(--gold); box-shadow: 0 0 1.4vh .5vh var(--gold), inset 0 0 2.2vh var(--gold); transform: scale(1.05); }
-/* Case jouée : éteinte, barrée, avec le nom de l'équipe qui l'a prise. */
-.sg-cell.done { border-color: #0009; background: #08060f; transform: scale(.94); }
+/* Case jouée : image assombrie. */
+.sg-cell.done { border-color: #0009; }
 .sg-cell.done img, .sg-cell.done .sg-placeholder, .sg-cell.done .sg-number { filter: grayscale(1) brightness(.35); }
-.sg-taken { position: absolute; inset: 0; display: grid; place-items: center; background: #05030acc; }
-.sg-cross { position: absolute; font-size: 14vh; line-height: 1; color: #d6293e; opacity: .75; }
-.sg-owner { position: relative; background: #fff; color: #8f1425; border-radius: 999px; padding: .3vh 1.2vw; font-weight: 800; font-size: 2.4vh; }
+
+/* Joker : halo qui pulse et reflet qui balaie la case. */
+.sg-cell.gold { animation: sg-pulse 1.4s ease-in-out infinite; }
+.sg-cell.gold::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, #fff9 50%, transparent 65%); transform: translateX(-100%);
+  animation: sg-shine 2.2s ease-in-out infinite; }
+@keyframes sg-pulse {
+  50% { transform: scale(1.08); box-shadow: 0 0 3vh 1vh var(--gold), inset 0 0 3.5vh var(--gold); }
+}
+@keyframes sg-shine { 55%, 100% { transform: translateX(100%); } }
+
+.sg-reminder { display: flex; flex-direction: column; align-items: center; width: 100%; padding: .8vh .5vw;
+  background: rgba(29, 33, 64, .9); border: .3vh solid #ffffff55; border-radius: 12px; font-size: 1.9vh; white-space: nowrap; }
+.sg-reminder b { font-size: 2.2vh; text-transform: uppercase; }
+.sg-reminder.joker { border-color: var(--gold); }
+.sg-reminder.joker b { color: var(--gold); }
 
 .sg-lever { position: relative; flex: none; width: 9vh; height: 50vh; }
 .sg-base { position: absolute; bottom: 0; left: 0; width: 100%; height: 14vh; border-radius: 18px;

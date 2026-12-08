@@ -47,9 +47,10 @@ describe('spin and greed', () => {
     expect(s.gain).toBe(0)
   })
 
-  it('les thèmes joker rapportent le bonus', () => {
-    const s = run(openFirst(true), reveal, good, take, reveal, good)
-    expect(s.scores[0]).toBe(pointsFor('q2', true))
+  it('barème : 1 ou 3 points, 2 ou 4 sur un joker', () => {
+    const one = (joker) => run(openFirst(joker), reveal, good, refuse).scores[0]
+    const two = (joker) => run(openFirst(joker), reveal, good, take, reveal, good).scores[0]
+    expect([one(false), two(false), one(true), two(true)]).toEqual([1, 3, 2, 4])
   })
 
   it('ignore un double clic et permet d\'annuler', () => {

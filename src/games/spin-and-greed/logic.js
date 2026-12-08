@@ -1,8 +1,7 @@
-// Barème PROVISOIRE, à ajuster.
+// Points du thème : `q1` = une bonne réponse puis stop, `q2` = les deux bonnes réponses.
 export const SCORING = {
-  q1: 1, // question 1 réussie puis question 2 refusée
-  q2: 3, // total si les deux questions sont réussies (0 si la 2e est ratée)
-  jokerMultiplier: 2, // thème doré
+  normal: { q1: 1, q2: 3 },
+  joker: { q1: 2, q2: 4 },
 }
 
 export const TEAM_COUNT = 4
@@ -24,8 +23,7 @@ export const initialState = () => ({
 // Firebase supprime les objets et tableaux vides : on les restaure.
 export const normalize = (state) => ({ ...initialState(), ...state })
 
-export const pointsFor = (level, isJoker) =>
-  SCORING[level] * (isJoker ? SCORING.jokerMultiplier : 1)
+export const pointsFor = (level, isJoker) => SCORING[isJoker ? 'joker' : 'normal'][level]
 
 // Un quart des thèmes restants : 4, puis 3, 2 et 1.
 export const jokerCount = (remaining) => Math.ceil(remaining / TEAM_COUNT)

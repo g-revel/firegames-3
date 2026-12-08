@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import logo from './SpinAndGreed.png'
 import { REINDEER } from './reindeer/index.js'
-import { jokerCount, pickRandom, pointsFor } from './logic.js'
+import { jokerCount, pickRandom, pointsFor, SCORING } from './logic.js'
 import { THEMES, THEME_IDS, getTheme, imageUrl } from './theme.js'
 import { useSpinning, SPIN_MS } from './useSpinning.js'
 import { Snow, Garland, Sleigh, Celebration } from './Effects.jsx'
@@ -17,7 +17,9 @@ export default function Stage({ state }) {
       <Scores state={state} />
       <div className="sg-main">
         <div className="sg-side">
+          <Reminder label="Thème" points={SCORING.normal} />
           <div className="sg-logo"><img src={logo} alt="Spin and Greed" /></div>
+          <Reminder label="★ Joker" points={SCORING.joker} joker />
           <div className="sg-banner">{banner(state, spinning)}</div>
         </div>
         <Grid state={state} spinning={spinning} />
@@ -47,6 +49,16 @@ function Scores({ state }) {
           <strong>{state.scores[i]}</strong>
         </div>
       ))}
+    </div>
+  )
+}
+
+function Reminder({ label, points, joker }) {
+  return (
+    <div className={`sg-reminder ${joker ? 'joker' : ''}`}>
+      <b>{label}</b>
+      <span>1 réponse : {points.q1} pt{points.q1 > 1 ? 's' : ''}</span>
+      <span>2 réponses : {points.q2} pts</span>
     </div>
   )
 }
@@ -84,12 +96,6 @@ function Grid({ state, spinning }) {
           <div key={t.id} className={`sg-cell ${done ? 'done' : ''} ${!done && gold.includes(t.id) ? 'gold' : ''}`}>
             <Picture file={t.image} label={t.name} />
             <span className="sg-number">{i + 1}</span>
-            {done && (
-              <div className="sg-taken">
-                <span className="sg-cross">✖</span>
-                <span className="sg-owner">{state.teams[state.done[t.id]]}</span>
-              </div>
-            )}
           </div>
         )
       })}
