@@ -71,7 +71,7 @@
       "q2": {
         "name": "Oeufs",
         "image": "t5-greed.jpg",
-        "question": "Sachant qu'il y a 69 oeufs au total, combien dois-je en prendre pour être sûr et certain d'avoir un bébé dragon ?",
+        "question": "Combien dois-je prendre d'oeufs pour être sûr et certain d'avoir un bébé dragon ?",
         "answer": "28"
       }
     },
