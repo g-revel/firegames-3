@@ -40,7 +40,6 @@ export default function ShodoHost({ players }) {
 
   return (
     <div className="host-center">
-      {phase === 'points' && <Celebration key={round.id} />}
       <p className="muted">Shodo en or · manche {index + 1} / {ROUNDS.length}</p>
       <h1 className="question">{round.question}</h1>
       {phase === 'answer' && <p className="lead">{round.instruction}<br />{round.hint}</p>}

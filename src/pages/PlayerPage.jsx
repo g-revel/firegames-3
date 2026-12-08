@@ -3,6 +3,7 @@ import { useNode } from '../lib/hooks.js'
 import { claimName, startPresence, storedPid, storePid, clearPid, ROOM, ROSTER as roster, PLAYER_IDS } from '../lib/room.js'
 import { getGame } from '../lib/games.js'
 import { TeamDot } from '../components/Common.jsx'
+import { PlayerScenery } from '../components/ChristmasEffects.jsx'
 
 export default function PlayerPage() {
   const [meta, metaLoaded] = useNode(`${ROOM}/meta`)
@@ -30,8 +31,8 @@ export default function PlayerPage() {
     return () => { cancelled = true; unsub?.() }
   }, [exists, pid])
 
-  if (!metaLoaded) return <p className="center muted">Chargement…</p>
-  if (!exists) return <p className="center muted">En attente de l&apos;organisateur…</p>
+  if (!metaLoaded) return <Shell><p className="center muted">Chargement…</p></Shell>
+  if (!exists) return <Shell><p className="center muted">En attente de l&apos;organisateur…</p></Shell>
 
   if (!pid) {
     const taken = (id) => players?.[id]?.connected
@@ -43,7 +44,7 @@ export default function PlayerPage() {
       setPending(null)
     }
     return (
-      <main className="page narrow">
+      <Shell>
         <h1 className="center">Qui es-tu ?</h1>
         {error && <p className="error center">{error}</p>}
         {pending ? (
@@ -61,18 +62,28 @@ export default function PlayerPage() {
             ))}
           </div>
         )}
-      </main>
+      </Shell>
     )
   }
 
   const game = getGame(meta.currentGame)
   return (
-    <main className="page narrow">
+    <Shell>
       <header className="player-head">
         <span><TeamDot team={roster[pid]?.team} />{roster[pid]?.name}</span>
         <button className="small ghost" onClick={() => { clearPid(); setPid(null) }}>Changer</button>
       </header>
       {game ? <game.Player roster={roster} players={players} pid={pid} /> : <p className="center muted">En attente du prochain jeu…</p>}
+    </Shell>
+  )
+}
+
+// Cadre commun à tous les écrans joueur.
+function Shell({ children }) {
+  return (
+    <main className="page narrow xmas-player">
+      <PlayerScenery />
+      {children}
     </main>
   )
 }

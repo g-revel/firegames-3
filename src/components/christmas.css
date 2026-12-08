@@ -51,3 +51,23 @@
 .xmas-snowman { font-size: 10vh; transform-origin: bottom; animation: xmas-sway 3.5s ease-in-out infinite; }
 @keyframes xmas-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 @keyframes xmas-hop { 0%, 80%, 100% { transform: translateY(0); } 88% { transform: translateY(-2.5vh) rotate(8deg); } 94% { transform: translateY(0); } }
+
+/* --- Téléphones : même ambiance, mais rien ne bouge --- */
+.xmas-player { padding-top: 28px; padding-bottom: 96px; }
+.xmas-phone { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(circle, #fff9 1px, transparent 1.6px) 0 0 / 97px 113px,
+    radial-gradient(circle, #fff6 1px, transparent 1.4px) 41px 59px / 73px 89px,
+    radial-gradient(ellipse at 50% -10%, #24507a 0%, #112445 45%, #0a1228 100%); }
+.xmas-lights { display: flex; justify-content: space-around; border-top: 2px solid #1f6b3a; }
+.xmas-lights i { width: 7px; height: 10px; border-radius: 50%; background: #ff3b4e; box-shadow: 0 0 8px 2px currentColor; color: #ff3b4e; }
+.xmas-lights i:nth-child(4n+2) { background: #ffd23f; color: #ffd23f; }
+.xmas-lights i:nth-child(4n+3) { background: #35e07a; color: #35e07a; }
+.xmas-lights i:nth-child(4n) { background: #4cb8ff; color: #4cb8ff; }
+.xmas-hill { position: absolute; left: -20%; right: -20%; bottom: -62px; height: 100px; border-radius: 50% 50% 0 0 / 70% 70% 0 0; background: linear-gradient(#fff, #bcd3f2); }
+.xmas-phone span { position: absolute; bottom: 12px; font-size: 40px; line-height: 1; }
+.xmas-phone span.left { left: 8px; }
+.xmas-phone span.right { right: 8px; }
+.xmas-player h1, .xmas-player h2 { font-family: var(--font-question); font-weight: 600; color: #ffe3a1; }
+.xmas-player .muted { color: #b9cbee; }
+.xmas-player button.ghost { background: #141b30; }

@@ -72,3 +72,15 @@ export function Scenery() {
     </div>
   )
 }
+
+// Décor des téléphones : fixe, sans neige ni animation, pour ne pas gêner la saisie.
+export function PlayerScenery() {
+  return (
+    <div className="xmas-phone" aria-hidden="true">
+      <div className="xmas-lights">{Array.from({ length: 14 }, (_, i) => <i key={i} />)}</div>
+      <div className="xmas-hill" />
+      <span className="left">🎄🎁</span>
+      <span className="right">⛄🎄</span>
+    </div>
+  )
+}
