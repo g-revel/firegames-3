@@ -70,7 +70,9 @@ function transition(state, action, themeIds, rand) {
       const next = { ...state, current: null, gain: null, turn: (state.turn + 1) % TEAM_COUNT, played: state.played + 1 }
       if (themeIds.every((id) => id in state.done)) return { ...next, phase: 'end', jokers: [] }
       if (next.played < TEAM_COUNT) return { ...next, phase: 'pick' }
-      return { ...next, phase: 'spin', played: 0, round: state.round + 1, jokers: [] }
+      // Le premier joueur tourne : l'équipe 1 ouvre la manche 1, l'équipe 2 la manche 2, etc.
+      const round = state.round + 1
+      return { ...next, phase: 'spin', played: 0, round, turn: (round - 1) % TEAM_COUNT, jokers: [] }
     }
     default:
       return null
