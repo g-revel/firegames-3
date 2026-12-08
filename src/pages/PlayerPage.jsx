@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
+import { auth } from '../firebase.js'
 import { useNode } from '../lib/hooks.js'
-import { claimName, startPresence, storedPid, storePid, clearPid, ROOM, ROSTER as roster, PLAYER_IDS } from '../lib/room.js'
+import { claimName, releaseName, startPresence, storedPid, storePid, clearPid, ROOM, ROSTER as roster, PLAYER_IDS } from '../lib/room.js'
 import { getGame } from '../lib/games.js'
 import { TeamDot } from '../components/Common.jsx'
 import { PlayerScenery } from '../components/ChristmasEffects.jsx'
@@ -35,7 +36,8 @@ export default function PlayerPage() {
   if (!exists) return <Shell><p className="center muted">En attente de l&apos;organisateur…</p></Shell>
 
   if (!pid) {
-    const taken = (id) => players?.[id]?.connected
+    // Un nom tenu par ce même téléphone reste disponible.
+    const taken = (id) => players?.[id]?.connected && players[id].uid !== auth.currentUser?.uid
     const list = PLAYER_IDS.map((id) => [id, roster[id]]).sort(([, a], [, b]) => a.name.localeCompare(b.name))
     const confirm = async () => {
       const res = await claimName(pending)
@@ -71,7 +73,7 @@ export default function PlayerPage() {
     <Shell>
       <header className="player-head">
         <span><TeamDot team={roster[pid]?.team} />{roster[pid]?.name}</span>
-        <button className="small ghost" onClick={() => { clearPid(); setPid(null) }}>Changer</button>
+        <button className="small ghost" onClick={() => { releaseName(pid); clearPid(); setPid(null) }}>Changer</button>
       </header>
       {game ? <game.Player roster={roster} players={players} pid={pid} /> : <p className="center muted">En attente du prochain jeu…</p>}
     </Shell>

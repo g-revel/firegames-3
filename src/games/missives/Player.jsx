@@ -25,7 +25,8 @@ export default function MissivesPlayer({ roster, pid }) {
   if (!playing || !board) return <p className="muted center">En attente du lancement…</p>
 
   const validator = teamValidator(boards, roster, roster[pid]?.team)
-  const locked = !!board.validated || validator !== null
+  const revealing = state.revealed != null
+  const locked = revealing || !!board.validated || validator !== null
   const round = roundKey(state)
   const slots = Object.keys(roster)
     .sort((a, b) => roster[a].name.localeCompare(roster[b].name))
@@ -60,7 +61,9 @@ export default function MissivesPlayer({ roster, pid }) {
           )
         })}
       </div>
-      {locked ? (
+      {revealing ? (
+        <p className="center">Les réponses s&apos;affichent à l&apos;écran !</p>
+      ) : locked ? (
         <p className="center">
           {validator && validator !== pid ? `${roster[validator].name} a validé pour ton équipe.` : 'Réponse validée pour ton équipe.'}
           <br /><span className="muted">En attente des autres équipes…</span>

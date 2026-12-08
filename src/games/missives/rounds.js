@@ -4,6 +4,9 @@ const files = import.meta.glob('./images/*.jpg', { eager: true, query: '?url', i
 
 export const PEOPLE = data.people
 
+// Ordre de révélation à l'écran : alphabétique.
+export const REVEAL_ORDER = [...PEOPLE].sort((a, b) => a.name.localeCompare(b.name)).map((p) => p.id)
+
 // Les deux manches ; la clé correspond au champ de data2.json.
 export const ROUNDS = {
   music: { label: 'Musique', favorite: 'artiste ou groupe préféré' },

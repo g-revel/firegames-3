@@ -3,7 +3,7 @@ import { db } from '../../firebase.js'
 import { useNode, connectedIds } from '../../lib/hooks.js'
 import { derangement, correctCount, teamValidator } from './logic.js'
 import { ROOM, TEAMS, teamColor } from '../../lib/room.js'
-import { ROUNDS, roundKey } from './rounds.js'
+import { ROUNDS, REVEAL_ORDER, roundKey } from './rounds.js'
 
 export default function MissivesAdmin({ roster, players }) {
   const base = `${ROOM}/games/missives`
@@ -31,6 +31,10 @@ export default function MissivesAdmin({ roster, players }) {
       Object.keys(boards ?? {}).filter((pid) => roster[pid]?.team === team).map((pid) => [`${pid}/validated`, false]),
     ))
 
+  // `revealed` absent : l'écran projeté n'affiche pas les réponses.
+  const revealed = state?.revealed ?? null
+  const setRevealed = (n) => update(ref(db, `${base}/state`), { revealed: n })
+
   const total = Object.keys(roster).length
   const teams = TEAMS.map((team) => ({
     team,
@@ -55,6 +59,26 @@ export default function MissivesAdmin({ roster, players }) {
         })}
         <button className="ghost" onClick={reset}>Réinitialiser</button>
       </div>
+      {phase === 'playing' && (
+        <div className="row">
+          {revealed === null ? (
+            <button
+              className={teams.every((t) => t.validator) ? 'primary' : ''}
+              onClick={() => (teams.every((t) => t.validator) || window.confirm('Toutes les équipes n\'ont pas validé. Révéler quand même ?')) && setRevealed(0)}
+            >
+              Révéler les réponses à l&apos;écran
+            </button>
+          ) : (
+            <>
+              <button className="primary" disabled={revealed >= REVEAL_ORDER.length} onClick={() => setRevealed(revealed + 1)}>
+                Révéler la suivante ({revealed} / {REVEAL_ORDER.length})
+              </button>
+              <button disabled={revealed >= REVEAL_ORDER.length} onClick={() => setRevealed(REVEAL_ORDER.length)}>Tout révéler</button>
+              <button className="ghost" onClick={() => setRevealed(null)}>Masquer les réponses</button>
+            </>
+          )}
+        </div>
+      )}
       {phase === 'playing' && (
         <div className="team-boxes">
           {teams.map(({ team, validator, rows }) => (

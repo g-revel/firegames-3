@@ -50,6 +50,13 @@ export function startPresence(pid) {
   })
 }
 
+// Libère le nom quand on en change : sans cela il reste « connecté » et ne peut plus être repris.
+export async function releaseName(pid) {
+  const connectedRef = ref(db, `${ROOM}/players/${pid}/connected`)
+  await onDisconnect(connectedRef).cancel()
+  await set(connectedRef, false)
+}
+
 const PID_KEY = 'fg3:pid2'
 export const storedPid = () => localStorage.getItem(PID_KEY)
 export const storePid = (pid) => localStorage.setItem(PID_KEY, pid)

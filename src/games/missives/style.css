@@ -12,3 +12,14 @@
 .mis-card.selected { outline: 3px solid #ffcc33; }
 .mis-card.selected strong, .mis-card.selected span { color: var(--text); }
 .mis-card.locked { opacity: .6; }
+
+/* Écran projeté : 15 réponses sur 5 colonnes et 3 rangées. */
+.mis-answers { flex: 1; width: min(152vh, 100%); max-height: 70vh; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1.4vh; }
+.mis-answer { display: flex; flex-direction: column; align-items: center; min-width: 0; min-height: 0; overflow: hidden; border: .4vh solid var(--team); border-radius: 14px; background: #141b30ee; }
+.mis-answer h4 { align-self: stretch; margin: 0; padding: .6vh 1vh; background: var(--team); color: #12131c; font-size: 2.3vh; text-align: center; }
+.mis-answer p { margin: auto 0; padding: .4vh 1vh; font-family: var(--font-question); font-weight: 600; font-size: 3.2vh; line-height: 1.15; color: var(--muted); text-align: center; }
+.mis-answer.shown p { color: #fff; }
+.mis-answer.shown { animation: mis-flip .45s ease-out; }
+.mis-answers.film img { flex: 1; min-height: 0; max-width: 100%; margin-top: .6vh; object-fit: contain; }
+.mis-answers.film .mis-answer.shown p { margin: 0; font-size: 1.7vh; }
+@keyframes mis-flip { from { transform: rotateY(90deg); } }
