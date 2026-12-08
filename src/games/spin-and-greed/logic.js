@@ -18,6 +18,7 @@ export const initialState = () => ({
   current: null, // themeId ouvert
   gain: null, // points gagnés sur le dernier thème
   spinId: null,
+  snow: true, // neige sur l'écran host
 })
 
 // Firebase supprime les objets et tableaux vides : on les restaure.
@@ -80,7 +81,9 @@ function transition(state, action, themeIds, rand) {
 // `prev` mémorise l'état précédent pour annuler une erreur de manipulation.
 export function reduce(raw, action, themeIds, rand = Math.random) {
   const state = normalize(raw)
-  if (action.type === 'undo') return state.prev ? JSON.parse(state.prev) : state
+  // La neige est un réglage d'affichage : ni annulable, ni touchée par une annulation.
+  if (action.type === 'snow') return { ...state, snow: !state.snow }
+  if (action.type === 'undo') return state.prev ? { ...JSON.parse(state.prev), snow: state.snow } : state
   if (action.type === 'rename') {
     return { ...state, teams: state.teams.map((t, i) => (i === action.index ? action.name : t)) }
   }

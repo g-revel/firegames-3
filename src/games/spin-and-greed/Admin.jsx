@@ -15,7 +15,8 @@ export default function SpinAndGreedAdmin() {
   const dispatch = (action) => runTransaction(ref(db, path), (cur) => reduce(cur, action, THEME_IDS))
   const reset = () => {
     if (!window.confirm('Remettre à zéro la grille et les scores ?')) return
-    set(ref(db, path), { ...initialState(), teams: normalize(state).teams })
+    const { teams, snow } = normalize(state)
+    set(ref(db, path), { ...initialState(), teams, snow })
   }
   return <Controls state={normalize(state)} dispatch={dispatch} reset={reset} />
 }
@@ -96,6 +97,9 @@ function Controls({ state, dispatch, reset }) {
 
       <div className="row">
         <button className="ghost" disabled={!state.prev} onClick={() => dispatch({ type: 'undo' })}>↶ Annuler la dernière action</button>
+        <button className="ghost" onClick={() => dispatch({ type: 'snow' })}>
+          {state.snow ? '❄️ Désactiver la neige' : '❄️ Activer la neige'}
+        </button>
         <button className="ghost" onClick={reset}>Réinitialiser</button>
       </div>
     </section>

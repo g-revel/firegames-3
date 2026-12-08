@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import logo from './SpinAndGreed.png'
 import { REINDEER } from './reindeer/index.js'
-import { jokerCount, pickRandom, pointsFor, SCORING } from './logic.js'
+import { jokerCount, pointsFor, SCORING } from './logic.js'
+import { rouletteSteps } from './roulette.js'
 import { THEMES, THEME_IDS, getTheme, imageUrl } from './theme.js'
 import { useSpinning, SPIN_MS } from './useSpinning.js'
 import { Snow, Garland, Sleigh, Celebration } from './Effects.jsx'
@@ -25,7 +26,7 @@ export default function Stage({ state }) {
         <Grid state={state} spinning={spinning} />
         <Lever key={spinning ? state.spinId : 'idle'} pulled={spinning} />
       </div>
-      <Snow />
+      {state.snow && <Snow />}
       {state.current && <Modal state={state} />}
       {state.phase === 'end' && <Ranking state={state} />}
     </div>
@@ -63,37 +64,33 @@ function Reminder({ label, points, joker }) {
   )
 }
 
-// Surbrillance aléatoire qui ralentit pendant la durée du tirage.
+// Surbrillance qui saute de case en case en ralentissant pendant la durée du tirage.
 function useRoulette(spinning, done) {
   const [lit, setLit] = useState([])
   const remaining = THEME_IDS.filter((id) => !(id in done)).join()
   useEffect(() => {
     if (!spinning) return undefined
     const ids = remaining.split(',')
-    let timer
-    let elapsed = 0
-    let delay = 80
-    const tick = () => {
-      setLit(pickRandom(ids, jokerCount(ids.length)))
-      elapsed += delay
-      delay *= 1.08
-      if (elapsed < SPIN_MS) timer = setTimeout(tick, delay)
+    const timers = rouletteSteps(ids, jokerCount(ids.length), SPIN_MS)
+      .map((step) => setTimeout(() => setLit(step.lit), step.at))
+    return () => {
+      timers.forEach(clearTimeout)
+      setLit([])
     }
-    timer = setTimeout(tick, 0)
-    return () => clearTimeout(timer)
   }, [spinning, remaining])
   return lit
 }
 
 function Grid({ state, spinning }) {
   const roulette = useRoulette(spinning, state.done)
-  const gold = spinning ? roulette : state.jokers ?? []
+  const jokers = state.jokers ?? []
+  // Pendant le tirage : simple allumage (`lit`). Les effets joker n'arrivent qu'à la fin.
   return (
     <div className="sg-grid">
       {THEMES.map((t, i) => {
         const done = t.id in state.done
         return (
-          <div key={t.id} className={`sg-cell ${done ? 'done' : ''} ${!done && gold.includes(t.id) ? 'gold' : ''}`}>
+          <div key={t.id} className={`sg-cell ${done ? 'done' : ''} ${spinning && roulette.includes(t.id) ? 'lit' : ''} ${!spinning && !done && jokers.includes(t.id) ? 'gold' : ''}`}>
             <Picture file={t.image} label={t.name} />
             <span className="sg-number">{i + 1}</span>
           </div>

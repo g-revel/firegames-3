@@ -23,24 +23,31 @@
 .sg-grid { flex: 1; align-self: stretch; min-width: 0; display: grid; gap: 1.6vh; padding: 1vh 0;
   grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
 .sg-cell { position: relative; overflow: hidden; border-radius: 14px; border: .4vh solid #ffffff55; background: var(--ink);
-  transition: transform .15s, box-shadow .15s, border-color .15s; }
+  }
 .sg-cell img, .sg-cell .sg-placeholder { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sg-placeholder { width: 100%; height: 100%; display: grid; place-items: center; font-size: 6vh; font-weight: 800; color: var(--pink); }
 .sg-number { position: absolute; right: .6vh; bottom: .4vh; min-width: 3vh; padding: 0 .6vh; border-radius: .8vh;
   background: #0007; color: #ffffffb3; text-align: center; font-size: 1.8vh; font-weight: 600; }
-.sg-cell.gold { border-color: var(--gold); box-shadow: 0 0 1.4vh .5vh var(--gold), inset 0 0 2.2vh var(--gold); transform: scale(1.05); }
+.sg-cell.gold { border-color: var(--gold); box-shadow: 0 0 1.4vh .5vh var(--gold); }
 /* Case jouée : image assombrie. */
 .sg-cell.done { border-color: #0009; }
 .sg-cell.done img, .sg-cell.done .sg-placeholder, .sg-cell.done .sg-number { filter: grayscale(1) brightness(.35); }
 
-/* Joker : halo qui pulse et reflet qui balaie la case. */
-.sg-cell.gold { animation: sg-pulse 1.4s ease-in-out infinite; }
+/* Tirage : voile doré qui s'allume vite et s'éteint en traînée (seule l'opacité est animée). */
+.sg-cell::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
+  border: .6vh solid var(--gold); border-radius: inherit; background: #ffcc3355; box-shadow: inset 0 0 3vh var(--gold);
+  transition: opacity .4s ease-out; }
+.sg-cell.lit::before { opacity: 1; transition-duration: .05s; }
+
+/* Joker : la case arrive avec un rebond, puis pulse et un reflet la balaie. */
+.sg-cell.gold { animation: sg-land .5s cubic-bezier(.3, 1.6, .5, 1), sg-pulse 1.4s ease-in-out .5s infinite; will-change: transform; }
+.sg-cell.gold::before { background: none; border: 0; animation: sg-glow 1.4s ease-in-out .5s infinite; }
 .sg-cell.gold::after { content: ''; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(115deg, transparent 35%, #fff9 50%, transparent 65%); transform: translateX(-100%);
-  animation: sg-shine 2.2s ease-in-out infinite; }
-@keyframes sg-pulse {
-  50% { transform: scale(1.08); box-shadow: 0 0 3vh 1vh var(--gold), inset 0 0 3.5vh var(--gold); }
-}
+  animation: sg-shine 2.2s ease-in-out .5s infinite; }
+@keyframes sg-land { from { transform: scale(.92); } to { transform: scale(1.05); } }
+@keyframes sg-pulse { 0%, 100% { transform: scale(1.05); } 50% { transform: scale(1.08); } }
+@keyframes sg-glow { 50% { opacity: 1; } }
 @keyframes sg-shine { 55%, 100% { transform: translateX(100%); } }
 
 .sg-reminder { display: flex; flex-direction: column; align-items: center; width: 100%; padding: .8vh .5vw;
@@ -51,12 +58,27 @@
 
 .sg-lever { position: relative; flex: none; width: 9vh; height: 50vh; }
 .sg-base { position: absolute; bottom: 0; left: 0; width: 100%; height: 14vh; border-radius: 18px;
-  background: linear-gradient(90deg, #2a2f57, #555c94, #1d2140); border: 3px solid #fff8; }
-.sg-arm { position: absolute; bottom: 7vh; left: 0; width: 100%; height: 40vh; display: flex; flex-direction: column; align-items: center; transform-origin: bottom; }
+  background: linear-gradient(90deg, #2a2f57, #555c94, #1d2140); border: 3px solid #fff8; z-index: 0; }
+.sg-arm { position: absolute; bottom: 7vh; left: 0; width: 100%; height: 40vh; display: flex; flex-direction: column; align-items: center; }
 .sg-ball { width: 9vh; height: 9vh; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffd1e6, #e63b8a 45%, #7d1048); box-shadow: 0 6px 16px #0008; }
 .sg-rod { width: 2.4vh; flex: 1; background: linear-gradient(90deg, #777, #fff, #666); }
-.sg-lever.pulled .sg-arm { animation: sg-pull 1.2s ease-in-out; }
-@keyframes sg-pull { 40%, 55% { transform: scaleY(.25); } }
+/* La boule descend et la tige raccourcit ensemble : rien n'est écrasé. Tige = 40vh - 9vh = 31vh. */
+.sg-ball { position: relative; z-index: 1; }
+.sg-rod { transform-origin: bottom; }
+.sg-lever.pulled .sg-ball { animation: sg-pull-ball 1.3s both; }
+.sg-lever.pulled .sg-rod { animation: sg-pull-rod 1.3s both; }
+@keyframes sg-pull-ball {
+  0% { transform: translateY(0); animation-timing-function: cubic-bezier(.5, 0, .75, .4); }
+  35% { transform: translateY(24.8vh); }
+  48% { transform: translateY(24.8vh); animation-timing-function: cubic-bezier(.3, 1.45, .5, 1); }
+  100% { transform: translateY(0); }
+}
+@keyframes sg-pull-rod {
+  0% { transform: scaleY(1); animation-timing-function: cubic-bezier(.5, 0, .75, .4); }
+  35% { transform: scaleY(.2); }
+  48% { transform: scaleY(.2); animation-timing-function: cubic-bezier(.3, 1.45, .5, 1); }
+  100% { transform: scaleY(1); }
+}
 
 .sg-overlay { position: fixed; inset: 0; display: grid; place-items: center; background: #0b0418cc; z-index: 10; }
 .sg-modal { width: 80vw; max-height: 94vh; overflow: auto; text-align: center; background: var(--ink);
@@ -99,7 +121,7 @@ button.sg-bad { background: var(--bad); color: #2a0808; }
 .sg-snow, .sg-celebration { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 .sg-snow { z-index: 5; }
 .sg-snow span { position: absolute; top: -2vh; border-radius: 50%; background: #fff; box-shadow: 0 0 .6vh #fff;
-  animation: sg-fall linear infinite; }
+  animation: sg-fall linear infinite; will-change: transform; }
 @keyframes sg-fall { to { transform: translate(var(--drift), 104vh); } }
 
 .sg-garland { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-around; pointer-events: none;
@@ -109,7 +131,7 @@ button.sg-bad { background: var(--bad); color: #2a0808; }
 .sg-garland span:nth-child(4n+2) { color: #ffd23f; animation-delay: -.4s; }
 .sg-garland span:nth-child(4n+3) { color: #35e07a; animation-delay: -.8s; }
 .sg-garland span:nth-child(4n) { color: #4cb8ff; animation-delay: -1.2s; }
-@keyframes sg-blink { 50% { opacity: .25; box-shadow: none; } }
+@keyframes sg-blink { 50% { opacity: .25; } }
 
 /* Le traîneau traverse l'écran de temps en temps (les emojis regardent vers la gauche). */
 .sg-sleigh { position: fixed; top: 12vh; left: 100%; z-index: 6; white-space: nowrap; font-size: 4vh; pointer-events: none;

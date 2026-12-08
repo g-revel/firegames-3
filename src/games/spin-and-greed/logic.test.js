@@ -61,6 +61,15 @@ describe('spin and greed', () => {
     expect(undone.done ?? {}).toEqual({})
   })
 
+  it('la neige se coupe et se réactive sans être touchée par une annulation', () => {
+    const off = run(openFirst(false), { type: 'snow' })
+    expect(off.snow).toBe(false)
+    const undone = run(off, { type: 'undo' })
+    expect(undone.phase).toBe('pick')
+    expect(undone.snow).toBe(false)
+    expect(run(undone, { type: 'snow' }).snow).toBe(true)
+  })
+
   it('supporte les clés vides supprimées par Firebase', () => {
     expect(reduce({ phase: 'spin' }, spin, ids).phase).toBe('pick')
   })
