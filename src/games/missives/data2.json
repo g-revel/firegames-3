@@ -1,0 +1,169 @@
+{
+  "people": [
+    {
+      "id": "p1",
+      "name": "Guillaume R.",
+      "music": {
+        "title": "Shaka Ponk"
+      },
+      "film": {
+        "title": "Star Wars III : La Revanche des Sith",
+        "image": "film-1.jpg"
+      }
+    },
+    {
+      "id": "p2",
+      "name": "Jean-Marie",
+      "music": {
+        "title": "Pink Floyd"
+      },
+      "film": {
+        "title": "Brazil",
+        "image": "film-2.jpg"
+      }
+    },
+    {
+      "id": "p3",
+      "name": "Guillaume Y.",
+      "music": {
+        "title": "Kyo"
+      },
+      "film": {
+        "title": "300",
+        "image": "film-3.jpg"
+      }
+    },
+    {
+      "id": "p4",
+      "name": "Manon",
+      "music": {
+        "title": "Massive Attack"
+      },
+      "film": {
+        "title": "Blade Runner",
+        "image": "film-4.jpg"
+      }
+    },
+    {
+      "id": "p5",
+      "name": "Florian",
+      "music": {
+        "title": "Muse"
+      },
+      "film": {
+        "title": "Eternal Sunshine of the Spotless Mind",
+        "image": "film-5.jpg"
+      }
+    },
+    {
+      "id": "p6",
+      "name": "Clément",
+      "music": {
+        "title": "Queen"
+      },
+      "film": {
+        "title": "Deadpool",
+        "image": "film-6.jpg"
+      }
+    },
+    {
+      "id": "p7",
+      "name": "Loïc",
+      "music": {
+        "title": "Georges Brassens"
+      },
+      "film": {
+        "title": "Dumb and Dumber",
+        "image": "film-7.jpg"
+      }
+    },
+    {
+      "id": "p8",
+      "name": "Thibaut P.",
+      "music": {
+        "title": "Metallica"
+      },
+      "film": {
+        "title": "Fight Club",
+        "image": "film-8.jpg"
+      }
+    },
+    {
+      "id": "p9",
+      "name": "Thibault L.",
+      "music": {
+        "title": "Carpenter Brut"
+      },
+      "film": {
+        "title": "Men in Black",
+        "image": "film-9.jpg"
+      }
+    },
+    {
+      "id": "p10",
+      "name": "Thomas",
+      "music": {
+        "title": "Hocus Pocus"
+      },
+      "film": {
+        "title": "Jurassic Park",
+        "image": "film-10.jpg"
+      }
+    },
+    {
+      "id": "p11",
+      "name": "Hafsa",
+      "music": {
+        "title": "Fleetwood Mac"
+      },
+      "film": {
+        "title": "Orgueil et Préjugés (2005)",
+        "image": "film-11.jpg"
+      }
+    },
+    {
+      "id": "p12",
+      "name": "Émilie",
+      "music": {
+        "title": "Meryl"
+      },
+      "film": {
+        "title": "Dogma",
+        "image": "film-12.jpg"
+      }
+    },
+    {
+      "id": "p13",
+      "name": "Laurène",
+      "music": {
+        "title": "Suzane"
+      },
+      "film": {
+        "title": "Les Petits Mouchoirs",
+        "image": "film-13.jpg"
+      }
+    },
+    {
+      "id": "p14",
+      "name": "Victor",
+      "music": {
+        "title": "Daft Punk"
+      },
+      "film": {
+        "title": "The Dark Knight",
+        "image": "film-14.jpg"
+      }
+    },
+    {
+      "id": "p15",
+      "name": "Laurent",
+      "music": {
+        "title": "John Butler"
+      },
+      "film": {
+        "title": "Interstellar",
+        "image": "film-15.jpg"
+      }
+    }
+  ]
+}

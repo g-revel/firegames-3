@@ -2,6 +2,7 @@ import { QRCodeSVG } from 'qrcode.react'
 import { teamColor } from '../lib/room.js'
 
 export function TeamDot({ team }) {
+  if (!team) return null
   return <span className="team-dot" style={{ background: teamColor(team) }} title={team} />
 }
 

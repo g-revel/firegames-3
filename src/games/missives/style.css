@@ -1,0 +1,14 @@
+.mis-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mis-card { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; padding: 5px; text-align: center; }
+.mis-card strong { font-size: .9rem; overflow-wrap: anywhere; }
+.mis-card img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.mis-grid.film .mis-card img { aspect-ratio: 2 / 3; }
+.mis-card span { font-size: .72rem; line-height: 1.2; color: var(--muted); overflow-wrap: anywhere; hyphens: auto; }
+/* Musique : texte seul, deux colonnes et nom de l'artiste bien lisible. */
+.mis-grid.music { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mis-grid.music .mis-card { justify-content: center; padding: 10px 6px; }
+.mis-grid.music .mis-card strong { font-size: .8rem; font-weight: 600; color: var(--muted); }
+.mis-grid.music .mis-card span { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+.mis-card.selected { outline: 3px solid #ffcc33; }
+.mis-card.selected strong, .mis-card.selected span { color: var(--text); }
+.mis-card.locked { opacity: .6; }

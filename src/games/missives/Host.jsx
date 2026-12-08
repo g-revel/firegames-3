@@ -1,6 +1,7 @@
 import { useNode } from '../../lib/hooks.js'
 import { JoinQR, PlayerChips } from '../../components/Common.jsx'
 import { ROOM } from '../../lib/room.js'
+import { ROUNDS, roundKey } from './rounds.js'
 
 export default function MissivesHost({ roster, players }) {
   const [state] = useNode(`${ROOM}/games/missives/state`)
@@ -10,10 +11,11 @@ export default function MissivesHost({ roster, players }) {
   return (
     <div className="host-center">
       <h1>Les Missives secrètes</h1>
-      <p className="lead">
-        Chaque carte affiche le nom d&apos;une personne et une info… qui n&apos;est pas la sienne.
-        Échangez les infos pour que chacun retrouve la sienne !
-      </p>
+      {state?.phase === 'playing' ? (
+        <p className="lead">Manche {ROUNDS[roundKey(state)].label} : retrouvez le {ROUNDS[roundKey(state)].favorite} de chacun !</p>
+      ) : (
+        <p className="lead">Reliez chaque personne à son artiste ou groupe préféré, puis à son film préféré !</p>
+      )}
       {state?.phase === 'playing' ? (
         <div className="big-number">{done} / {all.length}<small>joueurs ont validé</small></div>
       ) : (

@@ -1,6 +1,6 @@
 import { ref, set, get, update, runTransaction, onValue, onDisconnect, serverTimestamp } from 'firebase/database'
 import { db, auth } from '../firebase.js'
-import missivesData from '../games/missives/data.json'
+import missivesData from '../games/missives/data2.json'
 
 // Session unique : tout vit sous ce nœud.
 export const ROOM = 'rooms/main'
@@ -8,7 +8,7 @@ export const ROOM = 'rooms/main'
 // Roster par défaut : les personnes des Missives secrètes (même source que BijinTohyo).
 export function defaultRoster() {
   return Object.fromEntries(
-    missivesData.people.map((p, i) => [`p${i + 1}`, { name: p.name, team: p.team, info: p.info }]),
+    missivesData.people.map((p) => [p.id, { name: p.name }]),
   )
 }
 

@@ -3,6 +3,8 @@ import { ref, set, update } from 'firebase/database'
 import { db } from '../../firebase.js'
 import { useNode } from '../../lib/hooks.js'
 import { derangement, swapUpdate } from './logic.js'
+import { ROUNDS, roundKey, favorite } from './rounds.js'
+import './style.css'
 import { ROOM } from '../../lib/room.js'
 
 export default function MissivesPlayer({ roster, pid }) {
@@ -22,6 +24,7 @@ export default function MissivesPlayer({ roster, pid }) {
   if (!playing || !board) return <p className="muted center">En attente du lancement…</p>
 
   const locked = !!board.validated
+  const round = roundKey(state)
   const slots = Object.keys(roster)
     .sort((a, b) => roster[a].name.localeCompare(roster[b].name))
 
@@ -38,18 +41,22 @@ export default function MissivesPlayer({ roster, pid }) {
 
   return (
     <div>
-      <p className="muted">Touche deux cartes pour échanger leurs infos : chaque personne doit avoir la sienne.</p>
-      <div className="slots">
-        {slots.map((id) => (
-          <button
-            key={id}
-            className={`slot ${selected === id ? 'selected' : ''} ${locked ? 'locked' : ''}`}
-            onClick={() => tap(id)}
-          >
-            <strong>{roster[id].name}</strong>
-            <span>{roster[board.assignment[id]]?.info}</span>
-          </button>
-        ))}
+      <p className="muted">Touche deux cartes pour les échanger : chaque personne doit avoir son {ROUNDS[round].favorite}.</p>
+      <div className={`mis-grid ${round}`}>
+        {slots.map((id) => {
+          const item = favorite(board.assignment[id], round)
+          return (
+            <button
+              key={id}
+              className={`mis-card ${selected === id ? 'selected' : ''} ${locked ? 'locked' : ''}`}
+              onClick={() => tap(id)}
+            >
+              <strong>{roster[id].name}</strong>
+              {item?.url && <img src={item.url} alt="" />}
+              <span>{item?.title}</span>
+            </button>
+          )
+        })}
       </div>
       {locked ? (
         <p className="center">En attente des autres joueurs…</p>

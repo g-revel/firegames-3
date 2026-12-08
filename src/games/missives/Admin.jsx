@@ -4,6 +4,7 @@ import { useNode, connectedIds } from '../../lib/hooks.js'
 import { TeamDot } from '../../components/Common.jsx'
 import { derangement, correctCount } from './logic.js'
 import { ROOM } from '../../lib/room.js'
+import { ROUNDS, roundKey } from './rounds.js'
 
 export default function MissivesAdmin({ roster, players }) {
   const base = `${ROOM}/games/missives`
@@ -11,7 +12,7 @@ export default function MissivesAdmin({ roster, players }) {
   const [boards] = useNode(`${base}/boards`)
   const phase = state?.phase ?? 'lobby'
 
-  async function start() {
+  async function start(round) {
     const ids = Object.keys(roster)
     await remove(ref(db, `${base}/boards`))
     const connected = connectedIds(players)
@@ -19,7 +20,7 @@ export default function MissivesAdmin({ roster, players }) {
       connected.map((pid) => [pid, { assignment: derangement(ids), validated: false }]),
     )
     await set(ref(db, `${base}/boards`), entries)
-    await set(ref(db, `${base}/state`), { phase: 'playing' })
+    await set(ref(db, `${base}/state`), { phase: 'playing', round })
   }
   async function reset() {
     await remove(ref(db, `${base}/boards`))
@@ -36,7 +37,14 @@ export default function MissivesAdmin({ roster, players }) {
     <section className="card">
       <h3>Les Missives secrètes</h3>
       <div className="row">
-        <button onClick={start}>{phase === 'playing' ? 'Relancer' : 'Démarrer'}</button>
+        {Object.entries(ROUNDS).map(([key, r]) => {
+          const current = phase === 'playing' && roundKey(state) === key
+          return (
+            <button key={key} className={current ? 'primary' : ''} onClick={() => start(key)}>
+              {current ? 'Relancer' : 'Démarrer'} : {r.label}
+            </button>
+          )
+        })}
         <button className="ghost" onClick={reset}>Réinitialiser</button>
       </div>
       {phase === 'playing' && (
