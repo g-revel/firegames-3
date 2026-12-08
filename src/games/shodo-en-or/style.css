@@ -10,35 +10,35 @@
 .so-order button { padding: 8px 14px; }
 
 /* Écran projeté : tailles en proportion de la hauteur. */
-.so-board { list-style: none; margin: 0; padding: 0; flex: 1; width: min(150vh, 100%); max-height: 72vh; display: flex; flex-direction: column; gap: 1.2vh; }
-.so-board li { flex: 1; max-height: 13vh; display: flex; align-items: center; gap: 2vw; padding: 0 2vw; border-radius: 14px; border: .4vh solid var(--line); background: var(--panel); font-size: 4.8vh; }
+.so-board { list-style: none; margin: 0; padding: 0; flex: 1; width: min(120vh, 100%); max-height: 64vh; display: flex; flex-direction: column; gap: 1.2vh; }
+.so-board li { flex: 1; max-height: 9vh; display: flex; align-items: center; gap: 2vw; padding: 0 2vw; border-radius: 14px; border: .4vh solid var(--line); background: var(--panel); font-size: 3.5vh; }
 .so-board li span { flex: 1; text-align: left; }
 .so-board li.shown { border-color: #ffcc33; background: #3a3016; font-weight: 700; animation: so-flip .4s ease-out; }
 @keyframes so-flip { from { transform: rotateX(90deg); } }
-.so-teams { flex: 1; width: 100%; max-height: 72vh; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1vw; text-align: left; }
+.so-teams { flex: 1; width: min(165vh, 100%); max-height: 64vh; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1vw; text-align: left; }
 .so-teams.with-solution { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.host .so-teams h4 { font-size: 3.8vh; flex-wrap: wrap; }
-.host .so-members { display: flex; flex-wrap: wrap; gap: .4vh 1.2vw; margin: 1.5vh 0; font-size: 3.2vh; color: var(--muted); }
+.host .so-teams h4 { font-size: 3vh; flex-wrap: wrap; }
+.host .so-members { display: flex; flex-wrap: wrap; gap: .4vh 1.2vw; margin: 1.2vh 0; font-size: 2.4vh; color: var(--muted); }
 /* Pendant la réflexion, un prénom par ligne, en grand. */
-.host .so-teams:not(.with-solution) .so-members { flex: 1; flex-direction: column; justify-content: center; font-size: 4.4vh; color: var(--text); }
+.host .so-teams:not(.with-solution) .so-members { flex: 1; flex-direction: column; justify-content: center; font-size: 3.1vh; color: var(--text); }
 .host .so-members .referent { color: var(--team); font-weight: 700; }
 .so-members .referent::before { content: '★ '; }
-.so-given { margin: 1vh 0; padding-left: 1.1em; font-size: 3.3vh; line-height: 1.5; overflow-wrap: break-word; }
+.so-given { margin: 1vh 0; padding-left: 1.1em; font-size: 2.7vh; line-height: 1.5; overflow-wrap: break-word; }
 /* Listes courtes : on aère entre les réponses pour occuper la hauteur. */
 .so-teams:not(.long) .so-given li { margin-bottom: 2.4vh; line-height: 1.3; }
 .so-admin .so-given { font-size: 1rem; line-height: 1.5; }
-.host .so-teams .so-none { font-size: 3.6vh; text-align: center; }
+.host .so-teams .so-none { font-size: 2.6vh; text-align: center; }
 .so-given .good { color: var(--ok); font-weight: 700; }
 .so-given .bad { color: var(--muted); text-decoration: line-through; }
 .so-solution { background: #3a3016; }
 .so-solution .so-given { font-weight: 700; }
 .team-box .so-number { font-size: 2.4rem; font-weight: 800; text-align: center; }
-.host .team-box .so-number { margin: 1vh 0; font-size: 11vh; }
-.host .so-teams .so-gain { margin: auto 0 0; font-size: 8vh; font-weight: 800; text-align: center; color: #ffcc33; }
-.so-ranking { flex: 1; width: min(160vh, 100%); max-height: 70vh; display: flex; flex-direction: column; gap: 2vh; }
-.so-rank { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 2vw; padding: 0 2vw; border: .5vh solid var(--team); border-radius: 18px; text-align: left; font-size: 5.5vh; font-weight: 700; }
-.so-rank small { display: block; font-size: 3.2vh; font-weight: 400; color: var(--muted); }
-.so-rank strong { font-size: 8vh; }
+.host .team-box .so-number { margin: 1vh 0; font-size: 8vh; }
+.host .so-teams .so-gain { margin: auto 0 0; font-size: 5.8vh; font-weight: 800; text-align: center; color: #ffcc33; }
+.so-ranking { flex: 1; width: min(130vh, 100%); max-height: 62vh; display: flex; flex-direction: column; gap: 2vh; }
+.so-rank { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 2vw; padding: 0 2vw; border: .5vh solid var(--team); border-radius: 18px; text-align: left; font-size: 4vh; font-weight: 700; }
+.so-rank small { display: block; font-size: 2.4vh; font-weight: 400; color: var(--muted); }
+.so-rank strong { font-size: 5.6vh; }
 
 /* Organisateur */
 .so-admin { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
