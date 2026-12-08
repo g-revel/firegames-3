@@ -35,5 +35,8 @@
 .mis-scores tbody tr > :first-child { border-left: .4vh solid var(--team); border-radius: 14px 0 0 14px; }
 .mis-scores tbody tr > :last-child { border-right: .4vh solid var(--team); border-radius: 0 14px 14px 0; }
 .mis-scores tbody th { color: var(--team); text-align: left; }
+.mis-scores tbody th small { display: block; font-size: 2.2vh; font-weight: 500; color: var(--text); }
+.host .mis-team-score { margin: .8vh 0 0; padding-top: .8vh; border-top: 1px solid var(--line); font-family: var(--font-question); font-size: 3vh; text-align: center; }
+.host .mis-team-score strong { font-size: 4vh; color: var(--team); }
 .mis-scores .total { font-size: 5.6vh; font-weight: 700; }
 @keyframes mis-flip { from { transform: rotateY(90deg); } }

@@ -1,6 +1,6 @@
 import { useNode } from '../../lib/hooks.js'
 import { TeamRoster } from '../../components/Common.jsx'
-import { ROOM, ROSTER, TEAMS, teamColor } from '../../lib/room.js'
+import { ROOM, ROSTER, TEAMS, teamColor, teamMembers } from '../../lib/room.js'
 import { teamValidator, teamsWhoFound, ranking } from './logic.js'
 import { ROUNDS, REVEAL_ORDER, roundKey, favorite } from './rounds.js'
 import './style.css'
@@ -14,6 +14,11 @@ export default function MissivesHost({ roster, players }) {
     if (state.showScores) return <Scores scores={scores} />
     return <Answers round={roundKey(state)} revealed={state.revealed} boards={boards} roster={roster} />
   }
+  // En deuxième manche, chaque encadré rappelle les points déjà acquis sur l'autre manche.
+  const previous = state?.phase === 'playing'
+    ? Object.keys(ROUNDS).filter((r) => r !== roundKey(state) && scores?.[r])
+    : []
+  const points = Object.fromEntries(ranking(scores, previous, TEAMS).map((r) => [r.team, r.total]))
   return (
     <div className="host-center">
       <h1>Shodo Matching</h1>
@@ -28,7 +33,14 @@ export default function MissivesHost({ roster, players }) {
       <TeamRoster
         players={players}
         footer={state?.phase === 'playing'
-          ? (team) => <p className="team-status">{done.includes(team) ? '✓ Réponse validée' : 'En cours…'}</p>
+          ? (team) => (
+            <>
+              <p className="team-status">{done.includes(team) ? '✓ Réponse validée' : 'En cours…'}</p>
+              {previous.length > 0 && (
+                <p className="mis-team-score">Score : <strong>{points[team]}</strong> {points[team] > 1 ? 'points' : 'point'}</p>
+              )}
+            </>
+          )
           : undefined}
       />
     </div>
@@ -104,7 +116,10 @@ function Scores({ scores }) {
           {ranking(scores, rounds, TEAMS).map((row) => (
             <tr key={row.team} style={{ '--team': teamColor(row.team) }}>
               <td>{row.rank}</td>
-              <th>{row.team}</th>
+              <th>
+                {row.team}
+                <small>{teamMembers(row.team).map((id) => ROSTER[id].name).join(' · ')}</small>
+              </th>
               {row.rounds.map((n, i) => <td key={rounds[i]}>{n ?? '–'}</td>)}
               <td className="total">{row.total}</td>
             </tr>
