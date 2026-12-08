@@ -15,7 +15,7 @@
 .so-board li span { flex: 1; text-align: left; }
 .so-board li.shown { border-color: #ffcc33; background: #3a3016; font-weight: 700; animation: so-flip .4s ease-out; }
 @keyframes so-flip { from { transform: rotateX(90deg); } }
-.so-teams { flex: 1; width: min(165vh, 100%); max-height: 64vh; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1vw; text-align: left; }
+.so-teams { flex: 1; width: min(152vh, 100%); max-height: 64vh; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1vw; text-align: left; }
 .so-teams.with-solution { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .host .so-teams h4 { font-size: 3vh; flex-wrap: wrap; }
 .host .so-members { display: flex; flex-wrap: wrap; gap: .4vh 1.2vw; margin: 1.2vh 0; font-size: 2.4vh; color: var(--muted); }

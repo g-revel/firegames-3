@@ -46,8 +46,10 @@ describe('shodo en or', () => {
   it('musique, glace et technos', () => {
     expect(roundScore(musique, answer(['bohemian rhapsody', 'x', 'all i want for christmas is you']))).toBe(2)
     expect(roundScore(glace, answer(['Pistache']))).toBe(3)
-    expect(roundScore(technos, answer(['ts', 'java'], { counts: [6, 7] }))).toBe(6)
-    expect(roundScore(technos, answer(['java', 'python'], { counts: [7, 6] }))).toBe(3)
+    expect(roundScore(technos, answer(['ts', 'java'], { counts: [6, 7] }))).toBe(8)
+    expect(roundScore(technos, answer(['java', 'python'], { counts: [7, 6] }))).toBe(4)
+    expect(roundScore(technos, answer(['java', 'ts'], { counts: [6, 7] }))).toBe(4)
+    expect(roundScore(technos, answer(['java', 'ts'], { counts: [-1, 8] }))).toBe(2)
     expect(roundScore(technos, answer(['java', 'ts'], { counts: [2, 2] }))).toBe(2)
   })
 

@@ -1,4 +1,5 @@
 import { TeamRoster } from '../../components/Common.jsx'
+import { Celebration } from '../../components/ChristmasEffects.jsx'
 import { ROSTER, TEAMS, teamColor, teamMembers } from '../../lib/room.js'
 import { board, matches, rightPlace, roundScore, teamTotal } from './logic.js'
 import { useGame, ROUNDS } from './useGame.js'
@@ -23,6 +24,7 @@ export default function ShodoHost({ players }) {
     const ranking = TEAMS.map((team) => ({ team, total: teamTotal(ROUNDS, game, team) })).sort((a, b) => b.total - a.total)
     return (
       <div className="host-center">
+        <Celebration />
         <h1>Classement final</h1>
         <div className="so-ranking">
           {ranking.map(({ team, total }) => (
@@ -38,6 +40,7 @@ export default function ShodoHost({ players }) {
 
   return (
     <div className="host-center">
+      {phase === 'points' && <Celebration key={round.id} />}
       <p className="muted">Shodo en or · manche {index + 1} / {ROUNDS.length}</p>
       <h1 className="question">{round.question}</h1>
       {phase === 'answer' && <p className="lead">{round.instruction}<br />{round.hint}</p>}

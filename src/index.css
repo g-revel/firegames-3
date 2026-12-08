@@ -70,7 +70,7 @@ th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line
 .host .question { font-size: 4.8vh; }
 .host .lead { font-size: 2.9vh; max-width: none; }
 .host-center > p.muted { font-size: 2.4vh; }
-.host .team-boxes { flex: 1; width: min(165vh, 100%); max-height: 56vh; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2vw; margin: 0; text-align: left; }
+.host .team-boxes { flex: 1; width: min(150vh, 100%); max-height: 56vh; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2vw; margin: 0; text-align: left; }
 .host .team-box { display: flex; flex-direction: column; border-width: .5vh; padding: 0 1vw 1vh; }
 .host .team-box h4 { margin: 0 -1vw; padding: 1.2vh 1vw; font-size: 3.3vh; }
 .host .team-box h4 small { font-size: 2.3vh; }

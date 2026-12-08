@@ -6,7 +6,7 @@ import { jokerCount, pointsFor, SCORING } from './logic.js'
 import { rouletteSteps } from './roulette.js'
 import { THEMES, THEME_IDS, getTheme, imageUrl } from './theme.js'
 import { useSpinning, SPIN_MS } from './useSpinning.js'
-import { Snow, Garland, Sleigh, Celebration } from './Effects.jsx'
+import { Snow, Garland, Sleigh, Celebration } from '../../components/ChristmasEffects.jsx'
 import './style.css'
 
 // Écran projeté : purement affichage, tout est piloté depuis l'admin.

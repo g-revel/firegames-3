@@ -75,8 +75,7 @@
       "id": "noel",
       "type": "ranked",
       "question": "Citez les trois premiers mots qui vous viennent en tête quand on parle de Noël",
-      "instruction": "Retrouvez les 6 réponses, de la plus citée à la moins citée.",
-      "hint": "Indice : la 6e réponse a été citée 2 fois.",
+      "instruction": "Trouvez toutes les réponses citées plus d'une fois, de la plus citée à la moins citée.",
       "answers": [
         { "label": "Cadeau", "count": 8, "aliases": ["cadeaux", "kdo"] },
         { "label": "Famille", "count": 7, "aliases": [] },

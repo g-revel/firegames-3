@@ -119,31 +119,4 @@
 button.sg-good { background: var(--ok); color: #08210f; }
 button.sg-bad { background: var(--bad); color: #2a0808; }
 
-/* --- Décor de Noël --- */
-.sg-snow, .sg-celebration { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
-.sg-snow { z-index: 5; }
-.sg-snow span { position: absolute; top: -2vh; border-radius: 50%; background: #fff; box-shadow: 0 0 .6vh #fff;
-  animation: sg-fall linear infinite; will-change: transform; }
-@keyframes sg-fall { to { transform: translate(var(--drift), 104vh); } }
-
-.sg-garland { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-around; pointer-events: none;
-  border-top: .3vh solid #1f6b3a; }
-.sg-garland span { width: 1vh; height: 1.5vh; border-radius: 50%; color: #ff3b4e; background: currentColor;
-  box-shadow: 0 0 1.4vh .4vh currentColor; animation: sg-blink 1.6s ease-in-out infinite; }
-.sg-garland span:nth-child(4n+2) { color: #ffd23f; animation-delay: -.4s; }
-.sg-garland span:nth-child(4n+3) { color: #35e07a; animation-delay: -.8s; }
-.sg-garland span:nth-child(4n) { color: #4cb8ff; animation-delay: -1.2s; }
-@keyframes sg-blink { 50% { opacity: .25; } }
-
-/* Le traîneau traverse l'écran de temps en temps (les emojis regardent vers la gauche). */
-.sg-sleigh { position: fixed; top: 12vh; left: 100%; z-index: 6; white-space: nowrap; font-size: 4vh; pointer-events: none;
-  animation: sg-fly 40s linear 5s infinite; }
-@keyframes sg-fly {
-  0% { transform: translate(0, 0); }
-  12% { transform: translate(-65vw, -3vh); }
-  25%, 100% { transform: translate(calc(-100vw - 100%), 1vh); }
-}
-
-.sg-celebration span { position: absolute; top: -8vh; font-size: 4vh; animation: sg-rain linear forwards; }
-@keyframes sg-rain { to { transform: translateY(116vh) rotate(360deg); } }
 .sg-modal { position: relative; z-index: 1; }
