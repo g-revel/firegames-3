@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { derangement, correctCount, swapUpdate } from './logic.js'
+import { derangement, correctCount, swapUpdate, teamValidator } from './logic.js'
 
 describe('missives', () => {
   it('derangement sans point fixe', () => {
@@ -15,6 +15,13 @@ describe('missives', () => {
     expect(swapUpdate(a, 'x', 'z')).toEqual({ x: 'z', z: 'y' })
     expect(swapUpdate(a, 'x', 'x')).toBeNull()
     expect(swapUpdate(a, 'x', 'inconnu')).toBeNull()
+  })
+  it('la validation d\'un joueur bloque son équipe et le premier fait foi', () => {
+    const roster = { a: { team: 'X' }, b: { team: 'X' }, c: { team: 'Y' } }
+    const boards = { a: { validated: true, validatedAt: 20 }, b: { validated: true, validatedAt: 10 }, c: { validated: false } }
+    expect(teamValidator(boards, roster, 'X')).toBe('b')
+    expect(teamValidator(boards, roster, 'Y')).toBeNull()
+    expect(teamValidator(null, roster, 'X')).toBeNull()
   })
   it('correctCount', () => {
     expect(correctCount({ a: 'a', b: 'c', c: 'b', d: 'd' })).toBe(2)

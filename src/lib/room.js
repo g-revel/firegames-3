@@ -61,4 +61,5 @@ export const teamColors = {
   Danseur: '#4cc38a',
   Comète: '#f0a24a',
 }
+export const TEAMS = Object.keys(teamColors)
 export const teamColor = (team) => teamColors[team] ?? '#9aa0c0'

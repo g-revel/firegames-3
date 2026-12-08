@@ -1,5 +1,5 @@
 import { QRCodeSVG } from 'qrcode.react'
-import { teamColor } from '../lib/room.js'
+import { teamColor, TEAMS } from '../lib/room.js'
 
 export function TeamDot({ team }) {
   if (!team) return null
@@ -14,6 +14,29 @@ export function JoinQR({ size = 160 }) {
         <QRCodeSVG value={url} size={size} bgColor="#ffffff" fgColor="#111" marginSize={2} />
       </div>
       <div className="qr-url">{url}</div>
+    </div>
+  )
+}
+
+// Vue organisateur : tous les joueurs rangés par équipe, les absents estompés.
+export function TeamRoster({ roster, players, ids }) {
+  return (
+    <div className="team-boxes">
+      {TEAMS.map((team) => {
+        const members = ids.filter((id) => roster[id].team === team).sort((a, b) => roster[a].name.localeCompare(roster[b].name))
+        const online = members.filter((id) => players?.[id]?.connected).length
+        return (
+          <div key={team} className="team-box" style={{ '--team': teamColor(team) }}>
+            <h4>{team} <small>{online} / {members.length}</small></h4>
+            {members.map((id) => (
+              <div key={id} className={`team-line ${players?.[id]?.connected ? '' : 'offline'}`}>
+                <span>{roster[id].name}</span>
+                <span>{players?.[id]?.connected ? '● connecté' : 'absent'}</span>
+              </div>
+            ))}
+          </div>
+        )
+      })}
     </div>
   )
 }

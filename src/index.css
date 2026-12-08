@@ -28,6 +28,16 @@ input { background: var(--panel); color: var(--text); border: 1px solid var(--li
 .check { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
 table { width: 100%; border-collapse: collapse; margin-top: 10px; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+/* Un encadré par équipe, à sa couleur (--team). */
+.team-boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+.team-box { min-width: 0; border: 2px solid var(--team); border-radius: 12px; overflow: hidden; padding: 0 8px 8px; }
+.team-box h4 { display: flex; justify-content: space-between; align-items: center; margin: 0 -8px 6px; padding: 6px 8px; background: var(--team); color: #12131c; }
+.team-box p { margin: 4px 0; font-size: .85rem; }
+.team-line { display: flex; justify-content: space-between; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+.team-line span:last-child { font-size: .8rem; color: var(--team); white-space: nowrap; }
+.team-line.offline { opacity: .45; }
+.team-line.validator { font-weight: 700; }
+.team-box button { margin-top: 8px; }
 .team-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .chip { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }

@@ -4,7 +4,7 @@ import { db } from '../firebase.js'
 import { useNode } from '../lib/hooks.js'
 import { ROOM, ROSTER as roster, PLAYER_IDS, ensureSession, resetSession } from '../lib/room.js'
 import { GAMES, getGame } from '../lib/games.js'
-import { JoinQR, PlayerChips } from '../components/Common.jsx'
+import { JoinQR, TeamRoster } from '../components/Common.jsx'
 
 export default function AdminPage() {
   const [meta, metaLoaded] = useNode(`${ROOM}/meta`)
@@ -18,7 +18,7 @@ export default function AdminPage() {
 
   const game = getGame(meta.currentGame)
   const setMeta = (patch) => update(ref(db, `${ROOM}/meta`), patch)
-  const connectedCount = Object.values(players ?? {}).filter((p) => p.connected).length
+  const connectedCount = PLAYER_IDS.filter((id) => players?.[id]?.connected).length
 
   return (
     <main className="page">
@@ -32,7 +32,7 @@ export default function AdminPage() {
 
       <section className="card">
         <h3>Joueurs connectés ({connectedCount} / {PLAYER_IDS.length})</h3>
-        <PlayerChips roster={roster} players={players} />
+        <TeamRoster roster={roster} players={players} ids={PLAYER_IDS} />
         <label className="check">
           <input type="checkbox" checked={!!meta.rosterLocked} onChange={(e) => setMeta({ rosterLocked: e.target.checked })} />
           Verrouiller les arrivées (les nouveaux ne peuvent plus rejoindre)

@@ -1,9 +1,8 @@
 import { ref, set, update, remove } from 'firebase/database'
 import { db } from '../../firebase.js'
 import { useNode, connectedIds } from '../../lib/hooks.js'
-import { TeamDot } from '../../components/Common.jsx'
-import { derangement, correctCount } from './logic.js'
-import { ROOM } from '../../lib/room.js'
+import { derangement, correctCount, teamValidator } from './logic.js'
+import { ROOM, TEAMS, teamColor } from '../../lib/room.js'
 import { ROUNDS, roundKey } from './rounds.js'
 
 export default function MissivesAdmin({ roster, players }) {
@@ -26,12 +25,21 @@ export default function MissivesAdmin({ roster, players }) {
     await remove(ref(db, `${base}/boards`))
     await set(ref(db, `${base}/state`), { phase: 'lobby' })
   }
-  const unlock = (pid) => update(ref(db, `${base}/boards/${pid}`), { validated: false })
+  // Débloque l'équipe : annule toutes les validations de ses membres.
+  const unlock = (team) =>
+    update(ref(db, `${base}/boards`), Object.fromEntries(
+      Object.keys(boards ?? {}).filter((pid) => roster[pid]?.team === team).map((pid) => [`${pid}/validated`, false]),
+    ))
 
   const total = Object.keys(roster).length
-  const rows = Object.entries(boards ?? {})
-    .map(([pid, b]) => ({ pid, ...roster[pid], correct: correctCount(b.assignment), validated: !!b.validated }))
-    .sort((a, b) => b.correct - a.correct || a.name.localeCompare(b.name))
+  const teams = TEAMS.map((team) => ({
+    team,
+    validator: teamValidator(boards, roster, team),
+    rows: Object.entries(boards ?? {})
+      .filter(([pid]) => roster[pid]?.team === team)
+      .map(([pid, b]) => ({ pid, name: roster[pid].name, correct: correctCount(b.assignment) }))
+      .sort((a, b) => b.correct - a.correct || a.name.localeCompare(b.name)),
+  }))
 
   return (
     <section className="card">
@@ -48,19 +56,26 @@ export default function MissivesAdmin({ roster, players }) {
         <button className="ghost" onClick={reset}>Réinitialiser</button>
       </div>
       {phase === 'playing' && (
-        <table>
-          <thead><tr><th>Joueur</th><th>Score</th><th>État</th><th /></tr></thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.pid}>
-                <td><TeamDot team={r.team} />{r.name}</td>
-                <td>{r.correct} / {total}</td>
-                <td>{r.validated ? 'Terminé' : 'En cours'}</td>
-                <td>{r.validated && <button className="small ghost" onClick={() => unlock(r.pid)}>Annuler la validation</button>}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="team-boxes">
+          {teams.map(({ team, validator, rows }) => (
+            <div key={team} className="team-box" style={{ '--team': teamColor(team) }}>
+              <h4>{team}</h4>
+              <p className="muted">
+                {validator
+                  ? <>Validé par <strong>{roster[validator].name}</strong> : <strong>{correctCount(boards[validator].assignment)} / {total}</strong></>
+                  : 'En cours'}
+              </p>
+              {rows.length === 0 && <p className="muted">Personne n&apos;a rejoint</p>}
+              {rows.map((r) => (
+                <div key={r.pid} className={`team-line ${r.pid === validator ? 'validator' : ''}`}>
+                  <span>{r.pid === validator ? '✔ ' : ''}{r.name}</span>
+                  <span>{r.correct} / {total}</span>
+                </div>
+              ))}
+              {validator && <button className="small ghost" onClick={() => unlock(team)}>Annuler la validation</button>}
+            </div>
+          ))}
+        </div>
       )}
     </section>
   )

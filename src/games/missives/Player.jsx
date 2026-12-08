@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { ref, set, update } from 'firebase/database'
+import { ref, set, update, serverTimestamp } from 'firebase/database'
 import { db } from '../../firebase.js'
 import { useNode } from '../../lib/hooks.js'
-import { derangement, swapUpdate } from './logic.js'
+import { derangement, swapUpdate, teamValidator } from './logic.js'
 import { ROUNDS, roundKey, favorite } from './rounds.js'
 import './style.css'
 import { ROOM } from '../../lib/room.js'
@@ -11,6 +11,7 @@ export default function MissivesPlayer({ roster, pid }) {
   const base = `${ROOM}/games/missives`
   const [state] = useNode(`${base}/state`)
   const [board, loaded] = useNode(`${base}/boards/${pid}`)
+  const [boards] = useNode(`${base}/boards`)
   const [selected, setSelected] = useState(null)
   const playing = state?.phase === 'playing'
 
@@ -23,7 +24,8 @@ export default function MissivesPlayer({ roster, pid }) {
 
   if (!playing || !board) return <p className="muted center">En attente du lancement…</p>
 
-  const locked = !!board.validated
+  const validator = teamValidator(boards, roster, roster[pid]?.team)
+  const locked = !!board.validated || validator !== null
   const round = roundKey(state)
   const slots = Object.keys(roster)
     .sort((a, b) => roster[a].name.localeCompare(roster[b].name))
@@ -59,11 +61,17 @@ export default function MissivesPlayer({ roster, pid }) {
         })}
       </div>
       {locked ? (
-        <p className="center">En attente des autres joueurs…</p>
+        <p className="center">
+          {validator && validator !== pid ? `${roster[validator].name} a validé pour ton équipe.` : 'Réponse validée pour ton équipe.'}
+          <br /><span className="muted">En attente des autres équipes…</span>
+        </p>
       ) : (
-        <button className="primary wide" onClick={() => update(ref(db, `${base}/boards/${pid}`), { validated: true })}>
-          Valider
-        </button>
+        <>
+          <button className="primary wide" onClick={() => update(ref(db, `${base}/boards/${pid}`), { validated: true, validatedAt: serverTimestamp() })}>
+            Valider pour mon équipe
+          </button>
+          <p className="center muted">La validation bloque les réponses de toute l&apos;équipe.</p>
+        </>
       )}
     </div>
   )
