@@ -12,18 +12,13 @@ export default function HostPage() {
   if (!meta) return <p className="center muted">En attente de l&apos;organisateur…</p>
 
   const game = getGame(meta.currentGame)
-  // Spin and Greed occupe tout l'écran avec son propre décor.
-  const decor = meta.currentGame !== 'greed'
   return (
-    <main className={`host ${decor ? 'xmas' : ''}`}>
-      {decor && (
-        <>
-          <Scenery />
-          <Garland />
-          <Sleigh />
-          <Snow count={80} />
-        </>
-      )}
+    <main className="host xmas">
+      <Scenery />
+      <Garland />
+      <Sleigh />
+      {/* Spin and Greed affiche lui-même la neige, que son admin peut couper. */}
+      {meta.currentGame !== 'greed' && <Snow count={80} />}
       {/* Toujours visible, quel que soit le jeu. */}
       <div className="host-qr"><JoinQR size={160} /></div>
       {game ? (

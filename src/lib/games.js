@@ -13,7 +13,7 @@ import ShodoHost from '../games/shodo-en-or/Host.jsx'
 
 // Chaque jeu : { id, title, Admin, Player, Host } – props communes : { roster, players, pid? }
 export const GAMES = [
-  { id: 'missives', title: 'Les Missives secrètes', Admin: MissivesAdmin, Player: MissivesPlayer, Host: MissivesHost },
+  { id: 'missives', title: 'Shodo Matching', Admin: MissivesAdmin, Player: MissivesPlayer, Host: MissivesHost },
   { id: 'csp', title: 'Connaître son peuple', Admin: CspAdmin, Player: CspPlayer, Host: CspHost },
   { id: 'greed', title: 'Spin and Greed', Admin: GreedAdmin, Player: GreedPlayer, Host: GreedHost },
   { id: 'shodo', title: 'Shodo en or', Admin: ShodoAdmin, Player: ShodoPlayer, Host: ShodoHost },

@@ -6,7 +6,7 @@ import { jokerCount, pointsFor, SCORING } from './logic.js'
 import { rouletteSteps } from './roulette.js'
 import { THEMES, THEME_IDS, getTheme, imageUrl } from './theme.js'
 import { useSpinning, SPIN_MS } from './useSpinning.js'
-import { Snow, Garland, Sleigh, Celebration } from '../../components/ChristmasEffects.jsx'
+import { Snow, Celebration } from '../../components/ChristmasEffects.jsx'
 import './style.css'
 
 // Écran projeté : purement affichage, tout est piloté depuis l'admin.
@@ -14,8 +14,6 @@ export default function Stage({ state }) {
   const spinning = useSpinning(state)
   return (
     <div className="sg">
-      <Garland />
-      <Sleigh />
       <Scores state={state} />
       <div className="sg-main">
         <div className="sg-side">
@@ -27,7 +25,7 @@ export default function Stage({ state }) {
         <Grid state={state} spinning={spinning} />
         <Lever key={spinning ? state.spinId : 'idle'} pulled={spinning} />
       </div>
-      {state.snow && <Snow />}
+      {state.snow && <Snow count={80} />}
       {state.current && <Modal state={state} />}
       {state.phase === 'end' && <Ranking state={state} />}
     </div>

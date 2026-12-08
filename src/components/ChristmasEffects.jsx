@@ -55,7 +55,7 @@ export function Celebration() {
   )
 }
 
-// Fond des écrans projetés (hors Spin and Greed, qui a le sien) : ciel étoilé, sapins et neige.
+// Fond des écrans projetés : ciel étoilé, sapins et neige.
 export function Scenery() {
   return (
     <div className="xmas-scenery" aria-hidden="true">

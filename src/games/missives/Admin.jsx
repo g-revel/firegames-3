@@ -61,7 +61,7 @@ export default function MissivesAdmin({ roster, players }) {
 
   return (
     <section className="card">
-      <h3>Les Missives secrètes</h3>
+      <h3>Shodo Matching</h3>
       <div className="row">
         {Object.entries(ROUNDS).map(([key, r]) => {
           const current = phase === 'playing' && roundKey(state) === key

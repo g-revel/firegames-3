@@ -1,7 +1,7 @@
 .sg {
   --gold: #ffcc33; --pink: #f27ab0; --ink: #1d2140;
-  position: fixed; inset: 0; display: flex; flex-direction: column; gap: 2vh; padding: 2vh 2vw;
-  background: url('./casino-pink-background.jpg') center / cover; color: #fff;
+  position: fixed; inset: 0; display: flex; flex-direction: column; gap: 2vh; padding: 2vh 2vw 7vh;
+  color: #fff; /* le fond est le décor de Noël commun de l'écran projeté */
 }
 /* Les marges latérales laissent la place au QR code, en haut à droite. */
 .sg-scores { display: flex; justify-content: center; gap: 1vw; padding: 0 15vh; }
@@ -41,15 +41,11 @@
   transition: opacity .4s ease-out; }
 .sg-cell.lit::before { opacity: 1; transition-duration: .05s; }
 
-/* Joker : la case arrive avec un rebond, puis pulse et un reflet la balaie. */
-.sg-cell.gold { animation: sg-land .5s cubic-bezier(.3, 1.6, .5, 1), sg-pulse 1.4s ease-in-out .5s infinite; will-change: transform; }
-.sg-cell.gold::before { background: none; border: 0; animation: sg-glow 1.4s ease-in-out .5s infinite; }
-.sg-cell.gold::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+/* Joker : sans changer de taille, la case reste sous un voile doré et un reflet la balaie. */
+.sg-cell.gold::before { opacity: 1; background: #ffcc3366; }
+.sg-cell.gold::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(115deg, transparent 35%, #fff9 50%, transparent 65%); transform: translateX(-100%);
   animation: sg-shine 2.2s ease-in-out .5s infinite; }
-@keyframes sg-land { from { transform: scale(.92); } to { transform: scale(1.05); } }
-@keyframes sg-pulse { 0%, 100% { transform: scale(1.05); } 50% { transform: scale(1.08); } }
-@keyframes sg-glow { 50% { opacity: 1; } }
 @keyframes sg-shine { 55%, 100% { transform: translateX(100%); } }
 
 .sg-reminder { display: flex; flex-direction: column; align-items: center; width: 100%; padding: .8vh .5vw;

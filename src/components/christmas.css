@@ -26,7 +26,7 @@
 .xmas-celebration span { position: absolute; top: -8vh; font-size: 4vh; animation: xmas-rain linear forwards; }
 @keyframes xmas-rain { to { transform: translateY(116vh) rotate(360deg); } }
 
-/* --- Écrans projetés hors Spin and Greed --- */
+/* --- Écrans projetés --- */
 .host.xmas { position: relative; isolation: isolate; padding-bottom: 7vh;
   background: radial-gradient(ellipse at 50% -10%, #24507a 0%, #112445 45%, #0a1228 100%); }
 .host.xmas h1 { color: #ffe3a1; text-shadow: 0 .3vh 0 #8f1d2c, 0 0 2vh #ffcc3366; }
