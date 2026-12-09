@@ -16,5 +16,5 @@ export function useGame() {
   const [matching] = useNode(`${ROOM}/games/missives/scores`)
   const carried = (team) => matchingTotal(matching, team)
   const total = (team) => carried(team) + teamTotal(ROUNDS, game, team)
-  return { game, loaded, phase, index, round: ROUNDS[index], revealed: game?.state?.revealed ?? 0, carried, total }
+  return { game, loaded, phase, index, round: ROUNDS[index], revealed: game?.state?.revealed ?? 0, carried, total, matchingPlayed: !!matching }
 }

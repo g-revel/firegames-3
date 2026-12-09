@@ -7,7 +7,7 @@ import './style.css'
 
 // Écran projeté : purement affichage, tout est piloté depuis l'admin.
 export default function ShodoHost({ players }) {
-  const { game, loaded, phase, index, round, revealed, total } = useGame()
+  const { game, loaded, phase, index, round, revealed, total, carried, matchingPlayed } = useGame()
   if (!loaded) return null
 
   if (phase === 'lobby') {
@@ -15,7 +15,12 @@ export default function ShodoHost({ players }) {
       <div className="host-center">
         <h1>Shodo en or</h1>
         <p className="lead">7 manches. Une seule personne par équipe répond sur son téléphone.</p>
-        <TeamRoster players={players} />
+        <TeamRoster
+          players={players}
+          footer={matchingPlayed
+            ? (team) => <p className="mis-team-score">Score : <strong>{carried(team)}</strong> {carried(team) > 1 ? 'points' : 'point'}</p>
+            : undefined}
+        />
       </div>
     )
   }

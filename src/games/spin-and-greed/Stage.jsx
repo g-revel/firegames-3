@@ -138,7 +138,6 @@ function Modal({ state }) {
         {phase === 'offer' ? (
           <>
             <div className="sg-preview"><Picture file={theme.q2.image} label={theme.q2.name} /></div>
-            <h2>{theme.q2.name}</h2>
             <p className="sg-text">Greed ou pas greed ?</p>
             <p className="sg-stakes">
               Stop : <b>{pointsFor('q1', joker)} pt</b> assuré(s) · Greed : <b>{pointsFor('q2', joker)} pts</b> ou <b>rien</b>

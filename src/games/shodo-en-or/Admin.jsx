@@ -8,6 +8,13 @@ import './style.css'
 export default function ShodoAdmin({ roster }) {
   const { game, phase, index, round, revealed, carried, total: grandTotal } = useGame()
 
+  // Équipes qui n'ont pas encore validé leur réponse à cette manche.
+  const waiting = () => TEAMS.filter((team) => !game?.answers?.[round.id]?.[team]?.submitted)
+  const close = () => {
+    const missing = waiting()
+    if (missing.length && !window.confirm(`Toutes les équipes n'ont pas validé leur réponse (${missing.join(', ')}). Clore quand même ?`)) return
+    return setState({ phase: 'reveal', revealed: 0 })
+  }
   const setState = (patch) => update(ref(db, `${BASE}/state`), patch)
   const goTo = (i) => set(ref(db, `${BASE}/state`), { phase: 'answer', round: i, revealed: 0 })
   const showPoints = async () => {
@@ -58,7 +65,7 @@ export default function ShodoAdmin({ roster }) {
       </p>
 
       <div className="row">
-        {phase === 'answer' && <button className="primary" onClick={() => setState({ phase: 'reveal', revealed: 0 })}>Clore les réponses</button>}
+        {phase === 'answer' && <button className="primary" onClick={close}>Clore les réponses</button>}
         {phase === 'reveal' && (
           <>
             <button className="primary" disabled={revealed >= total} onClick={() => setState({ revealed: revealed + 1 })}>
