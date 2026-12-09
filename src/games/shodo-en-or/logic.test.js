@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import data from './data.json'
-import { board, matchAnswer, matches, orderScore, roundScore, teamTotal, toJudge } from './logic.js'
+import { board, matchAnswer, matches, orderScore, roundScore, scoringRule, teamTotal, toJudge } from './logic.js'
 
 const [raclette, celebrations, musique, glace, pates, technos, noel] = data.rounds
 const answer = (values, extra) => ({ submitted: true, values, ...extra })
@@ -66,5 +66,12 @@ describe('shodo en or', () => {
     expect(roundScore(glace, { values: ['pistache'] })).toBe(0)
     const game = { answers: { glace: { X: answer(['pistache']) }, raclette: { X: answer([12]) } }, scored: { glace: true } }
     expect(teamTotal(data.rounds, game, 'X')).toBe(3)
+  })
+})
+
+describe('barème annoncé', () => {
+  it('le maximum de chaque manche correspond au maximum réellement atteignable', () => {
+    expect(data.rounds.map((r) => scoringRule(r).max)).toEqual([5, 8, 3, 3, 4, 8, 12])
+    expect(data.rounds.every((r) => scoringRule(r).text.length > 10)).toBe(true)
   })
 })

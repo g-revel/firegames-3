@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { derangement, correctCount, swapUpdate, teamValidator, teamsWhoFound, roundScores, ranking } from './logic.js'
+import { derangement, correctCount, swapUpdate, teamValidator, teamsWhoFound, roundScores, ranking, matchingTotal } from './logic.js'
 
 describe('missives', () => {
   it('derangement sans point fixe', () => {
@@ -39,6 +39,11 @@ describe('missives', () => {
     expect(ranking(scores, ['music', 'film'], ['X', 'Y', 'Z']).map((r) => [r.team, r.total, r.rank]))
       .toEqual([['X', 7, 1], ['Y', 7, 1], ['Z', 1, 3]])
     expect(ranking({ music: { X: 3 } }, ['music', 'film'], ['X'])[0].rounds).toEqual([3, null])
+  })
+  it('le total de Shodo Matching additionne les manches enregistrées', () => {
+    expect(matchingTotal({ music: { X: 3 }, film: { X: 4, Y: 1 } }, 'X')).toBe(7)
+    expect(matchingTotal({ music: { X: 3 } }, 'Y')).toBe(0)
+    expect(matchingTotal(null, 'X')).toBe(0)
   })
   it('correctCount', () => {
     expect(correctCount({ a: 'a', b: 'c', c: 'b', d: 'd' })).toBe(2)

@@ -1,13 +1,13 @@
 import { TeamRoster } from '../../components/Common.jsx'
 import { Celebration } from '../../components/ChristmasEffects.jsx'
 import { ROSTER, TEAMS, teamColor, teamMembers } from '../../lib/room.js'
-import { board, matches, rightPlace, roundScore, teamTotal } from './logic.js'
+import { board, matches, rightPlace, roundScore } from './logic.js'
 import { useGame, ROUNDS } from './useGame.js'
 import './style.css'
 
 // Écran projeté : purement affichage, tout est piloté depuis l'admin.
 export default function ShodoHost({ players }) {
-  const { game, loaded, phase, index, round, revealed } = useGame()
+  const { game, loaded, phase, index, round, revealed, total } = useGame()
   if (!loaded) return null
 
   if (phase === 'lobby') {
@@ -21,16 +21,16 @@ export default function ShodoHost({ players }) {
   }
 
   if (phase === 'end') {
-    const ranking = TEAMS.map((team) => ({ team, total: teamTotal(ROUNDS, game, team) })).sort((a, b) => b.total - a.total)
+    const ranking = TEAMS.map((team) => ({ team, points: total(team) })).sort((a, b) => b.points - a.points)
     return (
       <div className="host-center">
         <Celebration />
         <h1>Classement final</h1>
         <div className="so-ranking">
-          {ranking.map(({ team, total }) => (
+          {ranking.map(({ team, points }) => (
             <div key={team} className="so-rank" style={{ '--team': teamColor(team) }}>
               <span>{team}<small>{teamMembers(team).map((id) => ROSTER[id].name).join(' · ')}</small></span>
-              <strong>{total}</strong>
+              <strong>{points}</strong>
             </div>
           ))}
         </div>
@@ -52,7 +52,7 @@ export default function ShodoHost({ players }) {
             const referent = game?.referents?.[team]
             return (
               <div key={team} className="team-box" style={{ '--team': teamColor(team) }}>
-                <h4>{team} <small>{teamTotal(ROUNDS, game, team)} pts</small></h4>
+                <h4>{team} <small>{total(team)} pts</small></h4>
                 <p className="so-members">
                   {teamMembers(team).map((id) => (
                     <span key={id} className={id === referent ? 'referent' : ''}>{ROSTER[id].name}</span>

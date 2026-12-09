@@ -55,3 +55,7 @@ export function ranking(scores, rounds, teams) {
   })).sort((a, b) => b.total - a.total)
   return rows.map((row) => ({ ...row, rank: 1 + rows.filter((o) => o.total > row.total).length }))
 }
+
+// Points d'une équipe sur toutes les manches enregistrées (repris par Shodo en or).
+export const matchingTotal = (scores, team) =>
+  Object.values(scores ?? {}).reduce((sum, round) => sum + (round?.[team] ?? 0), 0)

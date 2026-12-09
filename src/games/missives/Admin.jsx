@@ -73,6 +73,10 @@ export default function MissivesAdmin({ roster, players }) {
         })}
         <button className="ghost" onClick={reset}>Réinitialiser</button>
       </div>
+      <p className="so-rule">
+        <strong>Barème :</strong> 1 point par personne bien associée à son artiste ou à son film, soit {total} points au maximum par manche.
+        {' '}<span className="muted">Seule la réponse validée de l&apos;équipe compte. Les points des deux manches s&apos;additionnent, puis ceux de Shodo en or s&apos;y ajoutent.</span>
+      </p>
       {phase === 'playing' && (
         <div className="row">
           {revealed === null ? (

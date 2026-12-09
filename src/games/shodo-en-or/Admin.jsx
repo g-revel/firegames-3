@@ -1,12 +1,12 @@
 import { ref, set, update, remove } from 'firebase/database'
 import { db } from '../../firebase.js'
 import { teamColor, TEAMS } from '../../lib/room.js'
-import { board, isTextRound, matches, roundScore, teamTotal, toJudge } from './logic.js'
+import { board, isTextRound, matches, roundScore, scoringRule, toJudge } from './logic.js'
 import { useGame, BASE, ROUNDS } from './useGame.js'
 import './style.css'
 
 export default function ShodoAdmin({ roster }) {
-  const { game, phase, index, round, revealed } = useGame()
+  const { game, phase, index, round, revealed, carried, total: grandTotal } = useGame()
 
   const setState = (patch) => update(ref(db, `${BASE}/state`), patch)
   const goTo = (i) => set(ref(db, `${BASE}/state`), { phase: 'answer', round: i, revealed: 0 })
@@ -24,13 +24,16 @@ export default function ShodoAdmin({ roster }) {
       [`overrides/${round.id}/${team}`]: null,
     })
   async function reset() {
-    if (window.confirm('Tout réinitialiser, scores compris ?')) await remove(ref(db, BASE))
+    if (window.confirm('Tout réinitialiser, points de Shodo en or compris ? (ceux de Shodo Matching sont conservés)')) await remove(ref(db, BASE))
   }
 
   if (phase === 'lobby') {
     return (
       <section className="card">
         <h3>Shodo en or</h3>
+        <p className="muted">
+          Points repris de Shodo Matching : {TEAMS.map((team) => `${team} ${carried(team)}`).join(' · ')}
+        </p>
         <div className="row">
           <button className="primary" onClick={() => goTo(0)}>Démarrer</button>
           <button className="ghost" onClick={reset}>Réinitialiser</button>
@@ -47,6 +50,9 @@ export default function ShodoAdmin({ roster }) {
     <section className="card">
       <h3>Shodo en or — manche {index + 1} / {ROUNDS.length}</h3>
       <p><em>{round.question}</em></p>
+      <p className="so-rule">
+        <strong>Barème :</strong> {scoringRule(round).text} <span className="muted">(maximum {scoringRule(round).max})</span>
+      </p>
       <p className="muted">
         {board(round).map((a) => `${a.label} (${a.count})`).join(' · ')}
       </p>
@@ -90,7 +96,7 @@ export default function ShodoAdmin({ roster }) {
           const found = textRound ? matches(round, answer, overrides) : []
           return (
             <div key={team} className="team-box" style={{ '--team': teamColor(team) }}>
-              <h4>{team} <small>{teamTotal(ROUNDS, game, team)} pts</small></h4>
+              <h4>{team} <small>{grandTotal(team)} pts</small></h4>
               <p>
                 {referent ? <>Répond : <strong>{roster[referent]?.name}</strong></> : <span className="muted">Personne ne répond encore</span>}
               </p>

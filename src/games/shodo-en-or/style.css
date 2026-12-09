@@ -49,3 +49,4 @@
 .so-judge select { width: 100%; min-width: 0; padding: 6px; border-radius: 8px; background: var(--panel); color: var(--text); border: 2px solid var(--line); }
 .so-judge select.good { border-color: var(--ok); }
 .so-judge select.bad { border-color: var(--bad); }
+.so-rule { margin: 6px 0 10px; padding: 8px 10px; border-left: 4px solid #ffcc33; background: #ffcc3314; border-radius: 6px; }

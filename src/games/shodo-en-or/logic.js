@@ -106,3 +106,34 @@ export const teamTotal = (rounds, game, team) =>
 
 // Réponses du plateau, de la plus citée à la moins citée. On les révèle en partant du bas.
 export const board = (round) => round.answers.map((a, i) => ({ ...a, i })).sort((a, b) => b.count - a.count)
+
+const plural = (n) => (n > 1 ? 's' : '')
+
+// Explication orale du barème d'une manche, et points maximum, calculés à partir de POINTS.
+export function scoringRule(round) {
+  const n = round.answers.length
+  const { ranked, duo } = POINTS
+  switch (round.type) {
+    case 'number': {
+      const [exact, ...others] = POINTS.number
+      const gaps = others.map((p, i) => `${p} point${plural(p)} à ${i + 1} d'écart`).join(', ')
+      return { text: `${exact} points si le nombre est exact, ${gaps}.`, max: exact }
+    }
+    case 'order':
+      return { text: `Un point par réponse bien ordonnée : on retient la plus longue suite correctement classée (${n} réponses).`, max: n }
+    case 'set':
+      return { text: `${POINTS.set} point par bonne réponse, sans ordre.`, max: n * POINTS.set }
+    case 'single':
+      return { text: `${POINTS.single} points pour la bonne réponse.`, max: POINTS.single }
+    case 'duo':
+      return {
+        text: `${duo.found} point par techno trouvée, plus ${duo.count[0]} points si le nombre de citations est exact (${duo.count[1]} point à 1 près).`,
+        max: 2 * (duo.found + duo.count[0]),
+      }
+    default:
+      return {
+        text: `${ranked.found} point par réponse trouvée, plus ${ranked.rightPlace} point si elle est à la bonne place.`,
+        max: n * (ranked.found + ranked.rightPlace),
+      }
+  }
+}
